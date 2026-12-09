@@ -7,6 +7,21 @@
   var lang=document.querySelector('.lang');
   if(lang){document.addEventListener('click',function(e){if(!lang.contains(e.target))lang.open=false});
     document.addEventListener('keydown',function(e){if(e.key==='Escape')lang.open=false});}
+  // German page, browser set to English, French, Spanish or Italian: a small note pointing to that version
+  (function(){
+    if(document.documentElement.lang.indexOf('de')!==0)return;
+    try{if(sessionStorage.getItem('bp-langhint'))return}catch(e){}
+    var T={en:['This page is also available in English.','Switch to English','Close'],fr:['Cette page existe aussi en français.','Passer au français','Fermer'],es:['Esta página también está en español.','Ver en español','Cerrar'],it:['Questa pagina è disponibile anche in italiano.',"Passa all'italiano",'Chiudi']};
+    var L=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''],t=null;
+    for(var i=0;i<L.length;i++){var l=(L[i]||'').slice(0,2).toLowerCase();if(l==='de')return;if(T[l]){t=l;break}}
+    if(!t)return;var a=document.querySelector('link[rel=alternate][hreflang='+t+']'),m=document.querySelector('main');if(!a||!m)return;
+    var d=document.createElement('div');d.className='langhint';d.lang=t;
+    d.innerHTML='<div class="wrap"><p><span></span> <a></a></p><button type="button"></button></div>';
+    d.querySelector('span').textContent=T[t][0];var k=d.querySelector('a');k.textContent=T[t][1];k.href=a.getAttribute('href');k.hreflang=t;
+    var x=d.querySelector('button');x.textContent='\u00d7';x.setAttribute('aria-label',T[t][2]);
+    x.onclick=function(){d.remove();try{sessionStorage.setItem('bp-langhint','1')}catch(e){}};
+    m.parentNode.insertBefore(d,m);
+  })();
   if(!document.querySelector('.season'))return;
   // Which Wichtel Pims book fits today's date
   function easter(y){var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da)}
