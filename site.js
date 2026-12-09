@@ -1,6 +1,6 @@
 (function(){
   // Addresses of the first, one-file version of the site (#apps, #sapiora, ...) lead to the new pages
-  var old={"apps": "/apps/", "buecher": "/buecher/", "datenschutz": "/datenschutz/", "edelweiss-farm": "/apps/#edelweiss-farm", "impressum": "/impressum/", "inspirion": "/buecher/#inspirion", "knobel": "/apps/#knobel", "kontakt": "/ueber/#kontakt", "pims-mit-namen": "/buecher/#pims-mit-namen", "presse": "/ueber/#presse", "rollbow": "/apps/#rollbow", "romane": "/buecher/#romane", "sapiora": "/apps/#sapiora", "ueber": "/ueber/", "unser-lied": "/buecher/#unser-lied", "wichtel-pims": "/buecher/#wichtel-pims"};
+  var old={"apps": "/apps/", "buecher": "/buecher/", "datenschutz": "/datenschutz/", "edelweiss-farm": "/apps/#edelweiss-farm", "impressum": "/impressum/", "inspirion": "/buecher/#inspirion", "knobel": "/apps/#knobel", "kontakt": "/ueber/#kontakt", "pims-mit-namen": "/buecher/#wichtel-pims", "presse": "/ueber/#presse", "rollbow": "/apps/#rollbow", "romane": "/buecher/#romane", "sapiora": "/apps/#sapiora", "ueber": "/ueber/", "unser-lied": "/buecher/#unser-lied", "wichtel-pims": "/buecher/#wichtel-pims"};
   var h=decodeURIComponent((location.hash||'').slice(1));
   if(location.pathname==='/'&&old[h]){location.replace(old[h]);return}
   // The language menu closes on a tap outside and on Escape
