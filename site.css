@@ -274,6 +274,16 @@ html.js .view.is-active{display:block}
 .foot p{color:#BFD0E8;font-size:.9rem}
 @media (min-width:860px){.foot .wrap{grid-template-columns:1fr auto;align-items:center}.foot p{grid-column:1/-1}}
 
+/* own page per app */
+.app-page .app-head h1{align-self:end;font-size:clamp(2rem,6vw,2.8rem)}
+.app-page{padding-top:12px}
+.app-page .wrap.app{grid-template-columns:minmax(0,1fr)}
+.app-page .stack{max-width:46rem}
+.view[id^="app-"] .page-head{padding-block:clamp(16px,3vw,28px) 0}
+.back a{text-decoration:none;font-weight:600}
+.app-gallery{margin-top:clamp(28px,5vw,48px)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,42vw),1fr));gap:14px;margin-top:16px}
+.gallery img{width:100%;height:auto;border-radius:14px;display:block}
 /* language switcher */
 .top nav{align-items:center}
 .lang{position:relative;margin-left:6px}
