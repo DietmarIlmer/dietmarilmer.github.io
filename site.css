@@ -117,7 +117,7 @@ html.js .view.is-active{display:block}
 
 /* covers and bookcase */
 .cv{display:block;aspect-ratio:320/414;background:var(--line) 50% 50%/cover no-repeat;border-radius:2px 5px 5px 2px;box-shadow:inset 3px 0 0 rgba(0,0,0,.14),4px 5px 0 rgba(9,46,88,.13)}
-.cv-ul{aspect-ratio:320/495}
+.cv-ul,.cv-in{aspect-ratio:320/495}
 .cv-b1{background-image:url(/img/cv_band1.webp)}
 .cv-b2{background-image:url(/img/cv_band2.webp)}
 .cv-b3{background-image:url(/img/cv_band3.webp)}
@@ -127,6 +127,7 @@ html.js .view.is-active{display:block}
 .cv-b7{background-image:url(/img/cv_band7.webp)}
 .cv-b8{background-image:url(/img/cv_band8.webp)}
 .cv-ul{background-image:url(/img/cv_unserlied.webp)}
+.cv-in{background-image:url(/img/cv_inspirion.webp)}
 .bookcase{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 12px;align-items:end;padding:0 10px;text-decoration:none}
 .bookcase .board{grid-column:1/-1;height:10px;background:var(--ink);border-radius:2px;margin:0 -10px 24px}
 .bookcase .board:last-child{margin-bottom:0}
