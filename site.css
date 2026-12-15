@@ -306,3 +306,235 @@ html.js .view.is-active{display:block}
 .lang ul{position:absolute;right:0;top:calc(100% + 6px);z-index:30;margin:0;padding:6px;list-style:none;min-width:10.5rem;background:var(--card);border-radius:14px;box-shadow:0 10px 30px rgba(9,46,88,.2),0 0 0 1.5px var(--line)}
 .lang li a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:9px;font-weight:600;text-decoration:none}
 .lang li a:hover,.lang li a[aria-current]{background:var(--paper)}
+/* ===== Since 16.12.2026: Edelweiss Farm first, new start page =====
+   The Edelweiss Farm parts take the game's own look: its title picture, title lettering, colours (paper, brown ink,
+   leaf green, sun gold, poppy red, sky), the display face Fredoka and the chunky buttons with a pressed edge.
+   Everything else stays Birdship navy. The build appends this file to site.css. */
+@font-face{font-family:"Fredoka";src:url(/fonts/fredoka.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
+:root{
+  --ef-paper:#FFF8E7;--ef-paper2:#F8EBCB;--ef-ink:#4B3423;--ef-ink2:#76563C;--ef-line:#EADBB8;
+  --ef-leaf:#3A7F33;--ef-leafd:#285C23;--ef-sun:#FFC83D;--ef-sund:#DE9612;--ef-poppy:#E04B37;
+  --ef-sky:#CFECF6;--ef-meadow:#E4F1CF;--ef-wood:#B98556;--ef-woodd:#8A5A3B;--ef-cell:#F7E6BB;--ef-cell2:#F1DBA6;
+  --ef-display:"Fredoka","Nunito","Trebuchet MS",system-ui,sans-serif;
+}
+
+/* ---------- the title picture (start page and game page) ---------- */
+.view>section.ef-hero{padding:0;background:var(--ef-paper);color:var(--ef-ink)}
+.ef-hero-in{position:relative}
+.ef-stage{position:relative;overflow:hidden;background:#2C1E14;height:clamp(420px,74svh,620px)}
+.ef-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;transform-origin:50% 60%;animation:ef-zoom 26s ease-in-out infinite alternate}
+@keyframes ef-zoom{from{transform:scale(1.02)}to{transform:scale(1.1) translateY(-1.2%)}}
+.ef-stage::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:22%;background:linear-gradient(rgba(255,248,231,0),var(--ef-paper));pointer-events:none;z-index:1}
+.ef-word{position:absolute;left:0;right:0;top:5%;z-index:3;display:flex;justify-content:center;pointer-events:none}
+.ef-title{margin:0;width:min(84%,430px);font-size:1rem;line-height:0}
+.ef-title svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 5px 0 rgba(70,35,10,.35)) drop-shadow(0 10px 16px rgba(70,35,10,.25))}
+.ef-title .bu{transform-box:fill-box;transform-origin:50% 100%;animation:ef-bu .75s cubic-bezier(.3,1.55,.5,1) calc(.3s + var(--i) * .075s) both,ef-buw 3.4s ease-in-out calc(1.7s + var(--i) * .13s) infinite}
+@keyframes ef-bu{from{transform:translateY(-140%) scale(.5);opacity:0}}
+@keyframes ef-buw{0%,100%{transform:none}50%{transform:translateY(-4%)}}
+.ef-title .pfa{transform-box:fill-box;transform-origin:50% 50%;animation:ef-pfa .5s cubic-bezier(.3,1.8,.5,1) 1.25s both}
+@keyframes ef-pfa{from{transform:scale(0) rotate(-30deg);opacity:0}}
+.ef-pollen{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.ef-pollen i{position:absolute;bottom:-8px;left:var(--x);width:var(--g);height:var(--g);border-radius:50%;background:rgba(255,250,225,.85);box-shadow:0 0 6px rgba(255,240,190,.9);opacity:0;animation:ef-pol var(--t) linear var(--d) infinite}
+@keyframes ef-pol{0%{transform:translate(0,0);opacity:0}12%{opacity:.9}80%{opacity:.7}100%{transform:translate(var(--dx),-560px);opacity:0}}
+.ef-falter{position:absolute;width:30px;z-index:3;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.ef-falter .fl,.ef-falter .fr{transform-box:view-box;transform-origin:0 0;animation:ef-fl .22s ease-in-out infinite alternate}
+@keyframes ef-fl{to{transform:scaleX(.25)}}
+.ef-fa1{left:5%;top:46%;animation:ef-fa1 15s ease-in-out infinite}
+.ef-fa2{left:84%;top:36%;width:24px;animation:ef-fa2 17s ease-in-out 1.5s infinite}
+@keyframes ef-fa1{0%,100%{transform:translate(0,0) rotate(-8deg)}20%{transform:translate(34px,-26px) rotate(10deg)}45%{transform:translate(70px,-6px) rotate(-6deg)}70%{transform:translate(40px,18px) rotate(12deg)}85%{transform:translate(12px,-12px) rotate(-10deg)}}
+@keyframes ef-fa2{0%,100%{transform:translate(0,0) rotate(6deg)}25%{transform:translate(-30px,-18px) rotate(-10deg)}50%{transform:translate(-14px,-44px) rotate(8deg)}75%{transform:translate(8px,-20px) rotate(-6deg)}}
+.ef-copy{position:relative;z-index:2;padding:0 20px 34px;max-width:40rem}
+.ef-hook1{font:600 clamp(1.9rem,8vw,3.2rem)/1.04 var(--ef-display);color:var(--ef-ink);margin-bottom:12px;text-wrap:balance}
+.ef-hook{font-size:1.12rem;line-height:1.5}
+.ef-punch{margin-top:12px;font:600 clamp(1.5rem,6vw,2.1rem)/1.05 var(--ef-display);color:var(--ef-poppy)}
+.ef-tag{margin-top:12px;color:var(--ef-ink2);line-height:1.5}
+.ef-copy .btn-row{margin-top:22px;gap:12px}
+
+/* game buttons: chunky, with an edge that is pressed in */
+.efb{position:relative;top:0;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 22px;border:0;border-radius:16px;background:var(--ef-leaf);color:#fff;font:600 1.08rem/1.15 var(--ef-display);text-decoration:none;text-align:center;cursor:pointer;box-shadow:0 4px 0 var(--ef-leafd);transition:top .06s,box-shadow .06s,filter .15s}
+.efb:hover{filter:brightness(1.07)}
+.efb:active{top:3px;box-shadow:0 1px 0 var(--ef-leafd)}
+.efb.gold{background:var(--ef-sun);color:#5A3A06;box-shadow:0 4px 0 var(--ef-sund)}
+.efb.gold:active{box-shadow:0 1px 0 var(--ef-sund)}
+.efb.small{min-height:42px;padding:0 16px;font-size:1rem;border-radius:13px}
+.efb svg{width:17px;height:17px;flex:none}
+.efb:focus-visible{outline:3px solid var(--ef-ink);outline-offset:3px}
+
+@media (min-width:900px){
+  .view>section.ef-hero{background:linear-gradient(var(--ef-sky),#E4F4E2 46%,var(--ef-paper))}
+  .ef-hero-in{max-width:1120px;margin:0 auto;padding:44px 20px 60px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:56px;align-items:center}
+  .ef-stage{order:2;height:auto;aspect-ratio:9/15;border-radius:30px;box-shadow:0 26px 50px rgba(75,52,35,.28),0 0 0 6px #fff}
+  .ef-stage::after{display:none}
+  .ef-copy{padding:0}
+  .ef-hook{font-size:1.25rem}
+}
+
+/* ---------- animals you can tap ---------- */
+.ef-tiere{background:linear-gradient(var(--ef-paper),var(--ef-meadow));color:var(--ef-ink)}
+.view>section.ef-tiere{padding-block:clamp(26px,5vw,48px) clamp(34px,6vw,60px)}
+.ef-label{font:600 1.15rem/1.2 var(--ef-display);text-align:center;color:var(--ef-ink2)}
+.ef-herde{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;max-width:660px;margin:10px auto 0}
+.ef-tier{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;margin:0;padding:4px 0 8px;border:0;border-radius:18px;background:transparent;color:var(--ef-ink);font:600 clamp(.9rem,3.6vw,1.1rem)/1.1 var(--ef-display);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ef-tier:focus-visible{outline:3px solid var(--ef-leaf);outline-offset:0}
+.ef-body{position:relative;display:block;width:100%;max-width:124px;aspect-ratio:320/352}
+.ef-body::before{content:"";position:absolute;left:22%;right:22%;bottom:2%;height:7%;border-radius:50%;background:rgba(75,52,35,.16)}
+.ef-body img{position:relative;width:100%;height:100%;transition:transform .2s}
+.ef-tier:hover .ef-body img{transform:translateY(-3px)}
+.ef-body .tz{position:absolute;inset:0;background-repeat:no-repeat;background-size:800% 700%;background-position:0 0;opacity:0;pointer-events:none}
+.ef-tier.tanzt .tz{opacity:1;transition:opacity .08s}
+.ef-tier.tanzt .ef-body img{opacity:0;transition:opacity 0s .09s}
+.ef-tier.hop .ef-body{animation:ef-hop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes ef-hop{30%{transform:translateY(-10%) scale(1.04,.96)}}
+.ef-sign{position:absolute;left:var(--x);top:18%;z-index:4;width:30px;height:30px;background:url(/img/ef_items.webp) 0 0/1000% 100% no-repeat;pointer-events:none;animation:ef-up 1.6s ease-out forwards}
+@keyframes ef-up{0%{transform:translate(-50%,0) scale(.3);opacity:0}15%{transform:translate(-50%,-8px) scale(1);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),-96px) scale(.8);opacity:0}}
+.ef-said{min-height:3.1em;max-width:34rem;margin:8px auto 0;text-align:center;line-height:1.45}
+.ef-said b{font-family:var(--ef-display);font-weight:600}
+
+/* ---------- sections of the game page ---------- */
+.ef-sec{background:var(--ef-paper);color:var(--ef-ink)}
+.ef-sec.alt{background:var(--ef-paper2)}
+.ef-sec a{text-decoration-color:var(--ef-poppy)}
+.ef-h{font:600 clamp(1.8rem,5.4vw,2.6rem)/1.1 var(--ef-display);letter-spacing:0;color:var(--ef-ink)}
+.ef-sec h3{font:600 clamp(1.25rem,3.6vw,1.5rem)/1.25 var(--ef-display);letter-spacing:0}
+.ef-lead{margin-top:14px;font-size:1.1rem;line-height:1.55;max-width:38em}
+.view>.ef-top{background:var(--ef-paper);padding-block:14px 0}
+.ef-top .back a{color:var(--ef-ink)}
+
+/* story strip: the opening film */
+.ef-strip{display:grid;grid-auto-flow:column;grid-auto-columns:min(66vw,250px);gap:14px;overflow-x:auto;scroll-snap-type:x proximity;margin:22px -20px 0;padding:4px 20px 16px;scroll-padding-inline:20px;scrollbar-width:thin}
+.ef-strip li{scroll-snap-align:start}
+.ef-strip img{width:100%;aspect-ratio:480/860;object-fit:cover;border-radius:18px;box-shadow:0 4px 0 rgba(75,52,35,.18)}
+.ef-strip p{margin-top:10px;line-height:1.45}
+@media (min-width:1100px){.ef-strip{grid-auto-flow:row;grid-template-columns:repeat(5,minmax(0,1fr));overflow:visible;margin-inline:0;padding-inline:0}}
+
+/* the little merge board */
+.ef-play-grid{display:grid;gap:22px 48px;align-items:start}
+@media (min-width:900px){.ef-play-grid{grid-template-columns:minmax(0,1fr) minmax(0,440px);align-items:center}}
+.ef-hint{margin-top:12px;color:var(--ef-ink2)}
+.ef-game{background:var(--ef-paper2);border-radius:26px;padding:16px;box-shadow:inset 0 0 0 2px var(--ef-line);max-width:440px;width:100%;justify-self:center}
+.ef-guest{display:flex;align-items:center;gap:10px}
+.ef-guest .ef-tier{width:104px;flex:none}
+.ef-wish{position:relative;display:flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:16px;background:#fff;box-shadow:0 3px 0 rgba(75,52,35,.14);font:600 1.05rem/1.2 var(--ef-display)}
+.ef-wish::before{content:"";position:absolute;left:-8px;top:50%;margin-top:-8px;border:8px solid transparent;border-left:0;border-right-color:#fff}
+.ef-wish.done{background:var(--ef-meadow)}
+.ef-wish.done::before{border-right-color:var(--ef-meadow)}
+.ef-ic{display:inline-block;flex:none;width:44px;height:44px;background:url(/img/ef_items.webp) 0 0/1000% 100% no-repeat}
+.ef-say{min-height:4.4em;margin:12px 2px;font-weight:600;line-height:1.4}
+.ef-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:8px;border-radius:18px;background:var(--ef-wood);box-shadow:0 4px 0 var(--ef-woodd)}
+.ef-cell{position:relative;display:grid;place-items:center;aspect-ratio:1;margin:0;padding:0;border:0;border-radius:12px;background:var(--ef-cell);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.ef-cell.alt{background:var(--ef-cell2)}
+.ef-cell.full{touch-action:none}
+.ef-cell .ef-ic{width:84%;height:84%;pointer-events:none}
+.ef-cell.sel{box-shadow:inset 0 0 0 3px var(--ef-leaf);background:#FFF3C9}
+.ef-cell.lift .ef-ic{opacity:.25}
+.ef-cell.over{box-shadow:inset 0 0 0 3px var(--ef-sund)}
+.ef-cell.pop .ef-ic{animation:ef-pop .38s cubic-bezier(.3,1.7,.5,1)}
+@keyframes ef-pop{from{transform:scale(.35)}}
+.ef-cell.hint .ef-ic{animation:ef-wig 1.4s ease-in-out infinite}
+@keyframes ef-wig{0%,60%,100%{transform:none}70%{transform:rotate(-8deg) scale(1.06)}80%{transform:rotate(7deg) scale(1.06)}90%{transform:rotate(-4deg)}}
+.ef-cell:focus-visible{outline:3px solid var(--ef-ink);outline-offset:1px}
+.ef-guest .ef-tier.over .ef-body{filter:drop-shadow(0 0 8px var(--ef-sun))}
+.ef-drag{position:fixed;z-index:60;width:70px;height:70px;margin:-35px 0 0 -35px;pointer-events:none;background:url(/img/ef_items.webp) 0 0/1000% 100% no-repeat;filter:drop-shadow(0 8px 8px rgba(75,52,35,.3));transform:scale(1.12)}
+.ef-again{margin-top:14px}
+
+/* animals that "don't really exist" */
+.ef-fabel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:620px;margin:16px 0 0}
+.ef-geheim{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;margin:0;padding:10px 4px 12px;border:0;border-radius:18px;background:var(--ef-paper2);color:var(--ef-ink);font:600 1rem/1.1 var(--ef-display);cursor:pointer}
+.ef-geheim img{width:100%;max-width:104px;filter:brightness(0) opacity(.42);transition:filter .5s}
+.ef-geheim .q{position:absolute;left:0;right:0;top:24%;text-align:center;font:600 2.2rem/1 var(--ef-display);color:#fff;text-shadow:0 2px 0 rgba(75,52,35,.35)}
+.ef-geheim small{font:600 .82rem/1.2 var(--body);color:var(--ef-ink2)}
+.ef-geheim[aria-pressed="true"] img{filter:none;animation:ef-pop .45s cubic-bezier(.3,1.7,.5,1)}
+.ef-geheim[aria-pressed="true"] .q{display:none}
+.ef-geheim .rev{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:2.4em}
+.ef-geheim:focus-visible{outline:3px solid var(--ef-leaf);outline-offset:2px}
+
+/* before and after */
+.ef-bau-grid{display:grid;gap:22px 56px;align-items:center}
+@media (min-width:860px){.ef-bau-grid{grid-template-columns:minmax(0,1fr) minmax(0,420px)}}
+.ef-compare{--p:50%;position:relative;width:100%;max-width:420px;aspect-ratio:720/1021;justify-self:center;overflow:hidden;border-radius:24px;box-shadow:0 0 0 6px #fff,0 18px 36px rgba(75,52,35,.22);touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.ef-compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ef-compare .ef-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.ef-compare .line{position:absolute;top:0;bottom:0;left:var(--p);width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 8px rgba(0,0,0,.25);pointer-events:none}
+.ef-compare .knob{position:absolute;top:50%;left:var(--p);width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:#fff;box-shadow:0 4px 0 rgba(75,52,35,.25);display:grid;place-items:center;pointer-events:none}
+.ef-compare .knob svg{width:28px;height:28px}
+.ef-compare .lab{position:absolute;top:12px;padding:4px 12px;border-radius:999px;background:rgba(44,30,20,.66);color:#fff;font:600 .95rem/1.3 var(--ef-display);pointer-events:none}
+.ef-compare .lab.a{left:12px}.ef-compare .lab.b{right:12px}
+.ef-compare input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.ef-compare:focus-within{box-shadow:0 0 0 6px var(--ef-leaf),0 18px 36px rgba(75,52,35,.22)}
+
+/* eight worlds */
+.ef-worlds{display:grid;grid-auto-flow:column;grid-auto-columns:min(42vw,186px);gap:12px;overflow-x:auto;scroll-snap-type:x proximity;margin:22px -20px 0;padding:4px 20px 16px;scroll-padding-inline:20px;scrollbar-width:thin}
+.ef-worlds li{scroll-snap-align:start}
+.ef-worlds img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:16px;box-shadow:0 4px 0 rgba(75,52,35,.16)}
+.ef-worlds b{display:block;margin-top:8px;font:600 1.05rem/1.2 var(--ef-display)}
+@media (min-width:900px){.ef-worlds{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;margin-inline:0;padding-inline:0}}
+
+/* people */
+.ef-people{display:grid;gap:14px;margin-top:24px}
+@media (min-width:700px){.ef-people{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1040px){.ef-people{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ef-people li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:2px 14px;align-items:start;align-content:start;padding:14px;border-radius:20px;background:#fff;box-shadow:0 3px 0 rgba(75,52,35,.12)}
+.ef-people img{grid-row:span 3;width:76px;height:76px;border-radius:50%;background:var(--ef-sky)}
+.ef-people b{font:600 1.2rem/1.2 var(--ef-display);padding-top:6px}
+.ef-people .role{color:var(--ef-ink2);line-height:1.4;font-size:.97rem}
+.ef-people .quote{margin-top:6px;line-height:1.45;font-style:italic}
+
+/* fair and cozy */
+.ef-sec .ticks li::before{border-color:var(--ef-leaf)}
+.ef-fair{display:grid;gap:10px;margin-top:20px;max-width:40rem}
+
+/* trailer link */
+.ef-trailer{position:relative;display:block;max-width:760px;margin-top:22px;border-radius:24px;overflow:hidden;color:#fff;text-decoration:none;box-shadow:0 5px 0 rgba(75,52,35,.2)}
+.ef-trailer img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.ef-trailer .play{position:absolute;left:50%;top:44%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:var(--ef-poppy);box-shadow:0 5px 0 #A9321F;display:grid;place-items:center;transition:transform .15s}
+.ef-trailer .play svg{width:30px;height:30px;margin-left:5px}
+.ef-trailer:hover .play{transform:scale(1.06)}
+.ef-trailer .cap{position:absolute;left:0;right:0;bottom:0;padding:34px 18px 16px;background:linear-gradient(rgba(44,30,20,0),rgba(44,30,20,.78));font:600 1.2rem/1.25 var(--ef-display)}
+.ef-trailer:focus-visible{outline:4px solid var(--ef-ink);outline-offset:4px}
+
+/* questions */
+.ef-faq{margin-top:20px;max-width:46rem;border-bottom:2px solid var(--ef-line)}
+.ef-faq details{border-top:2px solid var(--ef-line)}
+.ef-faq summary{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:56px;padding:12px 2px;cursor:pointer;list-style:none;font:600 1.1rem/1.3 var(--ef-display)}
+.ef-faq summary::-webkit-details-marker{display:none}
+.ef-faq summary::after{content:"";flex:none;width:10px;height:10px;margin-right:6px;border-right:3px solid var(--ef-ink2);border-bottom:3px solid var(--ef-ink2);transform:translateY(-3px) rotate(45deg);transition:transform .2s}
+.ef-faq details[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.ef-faq details p{padding:0 2px 16px;line-height:1.55;max-width:40em}
+.ef-links{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:26px}
+
+/* ---------- start page: novels first among the books, other apps, Wichtel Pims ---------- */
+.home-novel .feature{display:grid;gap:22px 40px;align-items:start}
+.home-novel .cv{width:min(46vw,210px)}
+.home-novel .sub{margin-top:8px;font-weight:600;font-size:1.1rem}
+.home-novel .measure{margin-top:14px}
+.home-novel .meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px}
+.home-novel .btn-row{margin-top:20px}
+@media (min-width:700px){.home-novel .feature{grid-template-columns:210px minmax(0,1fr)}}
+.home-also{display:flex;align-items:center;gap:16px;margin-top:34px;padding-top:24px;border-top:2px solid var(--line);font-weight:700;text-decoration:none;max-width:44rem}
+.home-also .cv{width:58px;flex:none}
+.home-also span:last-child{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:.13em;text-underline-offset:.2em}
+@media (min-width:1100px){.app-cards.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.about-grid{display:grid;gap:12px 48px;align-items:center}
+.about-grid .ship{max-width:380px;margin:0}
+@media (min-width:860px){.about-grid{grid-template-columns:minmax(0,1fr) minmax(0,380px)}}
+
+@media (prefers-reduced-motion:reduce){
+  .ef-art,.ef-title .bu,.ef-title .pfa,.ef-pollen i,.ef-falter,.ef-falter .fl,.ef-falter .fr,.ef-cell.hint .ef-ic,.ef-cell.pop .ef-ic,.ef-tier.hop .ef-body,.ef-geheim[aria-pressed="true"] img{animation:none}
+  .ef-pollen,.ef-falter{display:none}
+}
+
+/* the game page ends in its own colour, straight into the footer */
+main:has(> .view.is-active > .ef-sec:last-child) + .foot{margin-top:0}
+
+/* buttons with the hidden attribute stay hidden (the button style would show them) */
+.efb[hidden]{display:none}
+
+/* the game in motion: a short silent loop under the buttons, with a pause button */
+.ef-clip{position:relative;max-width:560px;margin:28px 0 0;aspect-ratio:16/9;border:4px solid #fff;border-radius:24px;overflow:hidden;background:var(--ef-paper2);box-shadow:0 5px 0 rgba(75,52,35,.18)}
+.ef-clip video{display:block;width:100%;height:100%;object-fit:cover;cursor:pointer}
+.ef-vp{position:absolute;right:10px;bottom:10px;width:44px;height:44px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:rgba(44,30,20,.64);color:#fff;cursor:pointer}
+.ef-vp[hidden]{display:none}
+.ef-vp svg{width:20px;height:20px}
+.ef-vp .i-pl,.ef-vp.paused .i-pa{display:none}
+.ef-vp.paused .i-pl{display:block}
+.ef-vp:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--ef-ink)}
