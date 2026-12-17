@@ -147,7 +147,7 @@ html.js .view.is-active{display:block}
 .app-card .desc{grid-column:1/-1;margin-top:8px;color:#BFD0E8;line-height:1.4;font-size:.95rem}
 @media (min-width:1100px){.app-cards{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;margin-inline:0;padding-inline:0}}
 .log{list-style:none;padding:0;margin:22px 0 0;max-width:46rem}
-.log li{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:2px 20px;padding:14px 0;border-top:1.5px solid var(--line)}
+.log li{display:grid;grid-template-columns:4.5rem minmax(0,1fr);gap:2px 20px;padding:14px 0;border-top:1.5px solid var(--line)}
 .log li:last-child{border-bottom:1.5px solid var(--line)}
 .log time{color:var(--soft);font-weight:600}
 .log p{margin:0}
