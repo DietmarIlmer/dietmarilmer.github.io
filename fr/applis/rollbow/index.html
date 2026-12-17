@@ -28,7 +28,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css?v=abc3a971">
+<link rel="preload" href="/fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=fce5b772">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Rollbow", "operatingSystem": "Android", "applicationCategory": "GameApplication", "description": "L’arc-en-ciel a éclaté en une multitude de dés colorés. Tu les ranges dans les gobelets.", "url": "https://birdshipproductions.com/fr/applis/rollbow/", "inLanguage": "fr", "image": "https://birdshipproductions.com/img/rb_icon.webp", "author": {"@id": "https://birdshipproductions.com/#org"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
 </head>
 <body>
@@ -57,25 +58,84 @@
 
 <main>
 <div class="view is-active" id="app-rollbow">
-  <section class="page-head"><div class="wrap"><p class="small back"><a href="/fr/applis/">← Toutes les applis et tous les jeux</a></p></div></section>
-  <section class="app-page">
-    <div class="wrap app">
-      <div class="stack">
-        <div class="app-head">
-          <img loading="lazy" decoding="async" src="/img/rb_icon.webp" alt="Icône de l’appli Rollbow : trois dés sous un arc-en-ciel" width="76" height="76">
-          <h1>Rollbow</h1>
-          <p>Jeu de tri de dés <span class="chip soon">En test</span></p>
-        </div>
-        <p class="lead">L’arc-en-ciel a éclaté en une multitude de dés colorés. Tu les ranges dans les gobelets. Un gobelet plein compte comme au poker d’as : cinq dés identiques, c’est un Rollbow.</p>
-        <ul class="ticks">
-          <li>Plus de 600 niveaux dans 7 mondes</li>
-          <li>Lancer du jour : chaque jour les mêmes dés pour tout le monde</li>
-          <li>Fonctionne sans connexion et sans compte</li>
-        </ul>
-        <p class="muted">Il n’y a pas encore de date de sortie.</p>
+  <section class="page-head rb-top"><div class="wrap"><p class="small back"><a href="/fr/applis/">← Toutes les applis et tous les jeux</a></p></div></section>
+  <section class="rb-hero" data-rb>
+    <div class="wrap rb-hero-in">
+      <div class="rb-copy">
+        <h1 class="rb-title">Rollbow</h1>
+        <p class="rb-tag">Empile les dés. Marque l’arc-en-ciel.</p>
+        <p class="rb-lead">Le jeu de dés qui se joue comme un puzzle de tri : gratuit, hors ligne et appris en deux minutes.</p>
+        <div class="btn-row"><a class="rbb go" href="#rb-probier">Essaie</a></div>
+        <p class="rb-soon">Rollbow est en test en ce moment. Bientôt, le jeu sera gratuit sur Google Play.</p>
+      </div>
+      <div class="rb-stage" aria-hidden="true"><span class="rb-arc"></span><span class="rb-die v1 h1" aria-hidden="true"><span class="pips"><i></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i></i></span></span><span class="rb-die v3 h2" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v4 h3" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span></div>
+    </div>
+  </section>
+
+  <section class="rb-sec rb-play" id="rb-probier">
+    <div class="wrap rb-play-in">
+      <div class="rb-play-copy">
+        <h2 class="rb-h">Joue une partie</h2>
+        <p>Dix lancers, quatre gobelets, 100 points à marquer. Touche un dé, puis le gobelet où il doit aller. Ou fais-le glisser dedans.</p>
+      </div>
+      <div class="rb-game" data-rb-game>
+        <div class="rb-hud"><span><small>Lancers</small><b data-rolls>10</b></span><span class="rb-goal"></span><span><small>Points</small><b data-score>0</b></span></div>
+        <div class="rb-cups"></div>
+        <div class="rb-hand"></div>
+        <p class="rb-msg" aria-live="polite"></p>
+        <div class="rb-act"><button type="button" class="rbb small" data-do="drop" hidden>Jeter</button><button type="button" class="rbb go" data-do="again" hidden>Rejouer</button></div>
+        <ul class="rb-words" hidden><li data-w="rolls">Lancers</li><li data-w="points">Points</li><li data-w="goal">Marque {n} points</li><li data-w="combo">Combo ×{m}</li><li data-w="stuck">Ce dé ne va nulle part</li><li data-w="pick">Touche maintenant un gobelet</li><li data-w="win">Niveau réussi !</li><li data-w="out">Plus de lancers !</li><li data-w="pickdie">Touche d’abord un dé</li><li data-w="again">Rejouer</li><li data-w="retry">Réessayer</li><li data-w="close">Si près du but !</li><li data-w="cup">Gobelet {n}</li><li data-w="die">Dé qui montre {n}</li><li data-w="empty">vide</li><li data-w="full">Libres : {n}</li><li data-w="h_rollbow">Rollbow</li><li data-w="h_straight">Grande suite</li><li data-w="h_four">Carré</li><li data-w="h_full">Full</li><li data-w="h_small">Petite suite</li><li data-w="h_three">Brelan</li><li data-w="h_twopair">Double paire</li></ul>
+      </div>
+      <div class="rb-play-rules">
+        <h3 class="rb-h3">Comment jouer</h3>
+        <ol class="rb-rules"><li>Place chaque dé lancé dans un gobelet.</li><li>Un dé va sur le même chiffre ou sur un de moins : 3 sur 3, ou 3 sur 2. Un gobelet vide accepte tout.</li><li>Cinq dés remplissent un gobelet. Il compte comme au poker d’as, puis se vide.</li><li>Des gobelets pleins à des lancers qui se suivent augmentent le combo.</li></ol>
       </div>
     </div>
-  <div class="wrap app-gallery"><h2>Captures d'écran</h2><div class="gallery"><img src="/img/fr/rb_g1.webp" alt="Rollbow, capture 1 sur 4" width="330" height="587" loading="lazy" decoding="async"><img src="/img/fr/rb_g2.webp" alt="Rollbow, capture 2 sur 4" width="330" height="587" loading="lazy" decoding="async"><img src="/img/fr/rb_g3.webp" alt="Rollbow, capture 3 sur 4" width="330" height="587" loading="lazy" decoding="async"><img src="/img/fr/rb_g4.webp" alt="Rollbow, capture 4 sur 4" width="330" height="587" loading="lazy" decoding="async"></div></div></section>
+  </section>
+
+  <section class="rb-sec rb-alt">
+    <div class="wrap">
+      <h2 class="rb-h">Les gobelets pleins comptent comme au poker d’as</h2>
+      <p class="rb-sub">Points : valeur de base + tous les points des dés</p>
+      <ul class="rb-hands"><li><span class="rb-stack"><span class="rb-die v4 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span><span class="rb-die v4 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span><span class="rb-die v4 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span><span class="rb-die v4 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span><span class="rb-die v4 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span></span><b>Rollbow</b><span class="rb-info">cinq dés identiques</span><span class="rb-pts">100</span></li><li><span class="rb-stack"><span class="rb-die v1 small" aria-hidden="true"><span class="pips"><i></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i></i></span></span><span class="rb-die v2 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v3 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v4 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span><span class="rb-die v5 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i class=on></i><i></i><i class=on></i><i></i><i class=on></i></span></span></span><b>Grande suite</b><span class="rb-info">1-2-3-4-5 ou 2-3-4-5-6</span><span class="rb-pts">80</span></li><li><span class="rb-stack"><span class="rb-die v3 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v3 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v3 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v3 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v4 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span></span><b>Carré</b><span class="rb-info">quatre dés identiques</span><span class="rb-pts">50</span></li><li><span class="rb-stack"><span class="rb-die v2 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v2 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v2 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v3 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v3 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i></span></span></span><b>Full</b><span class="rb-info">trois et deux identiques</span><span class="rb-pts">40</span></li><li><span class="rb-stack"><span class="rb-die v2 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v3 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v4 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span><span class="rb-die v5 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i class=on></i><i></i><i class=on></i><i></i><i class=on></i></span></span><span class="rb-die v5 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i class=on></i><i></i><i class=on></i><i></i><i class=on></i></span></span></span><b>Petite suite</b><span class="rb-info">quatre qui se suivent</span><span class="rb-pts">30</span></li><li><span class="rb-stack"><span class="rb-die v4 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span><span class="rb-die v4 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span><span class="rb-die v4 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span><span class="rb-die v5 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i class=on></i><i></i><i class=on></i><i></i><i class=on></i></span></span><span class="rb-die v6 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i class=on></i><i></i><i class=on></i><i class=on></i><i></i><i class=on></i></span></span></span><b>Brelan</b><span class="rb-info">trois dés identiques</span><span class="rb-pts">20</span></li><li><span class="rb-stack"><span class="rb-die v1 small" aria-hidden="true"><span class="pips"><i></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i></i></span></span><span class="rb-die v1 small" aria-hidden="true"><span class="pips"><i></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i></i></span></span><span class="rb-die v2 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v2 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v3 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i></span></span></span><b>Double paire</b><span class="rb-info">deux paires</span><span class="rb-pts">15</span></li></ul>
+    </div>
+  </section>
+
+  <section class="rb-sec">
+    <div class="wrap rb-two">
+      <div>
+        <h2 class="rb-h">Au programme</h2>
+        <ul class="rb-ticks">
+          <li>Plus de 600 niveaux dans 7 mondes, de la prairie fleurie au Pays de l’arc-en-ciel</li>
+          <li>Lancer du jour : les mêmes dés pour tous, chaque jour. Bats l’ordinateur et garde ta série.</li>
+          <li>Marathon : 30 lancers, un maximum de points</li>
+          <li>Gobelets dorés, dés en or, cadenas et boss</li>
+          <li>Aides : relancer, baguette magique et marteau</li>
+          <li>9 styles de dés à collectionner et un cadeau quotidien</li>
+          <li>Fonctionne hors ligne, sans compte, en 9 langues</li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="rb-h">Équitable</h2>
+        <p>Rollbow est gratuit et se termine sans achat. Les vidéos sont facultatives et récompensées. À partir du niveau 9, une courte pub peut apparaître entre deux parties, jamais pendant le lancer du jour. « Sans pub » la supprime pour toujours.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="rb-sec rb-alt">
+    <div class="wrap">
+      <h2 class="rb-h">Images de l’appli</h2>
+      <div class="gallery rb-gal" aria-label="Images de Rollbow"><img src="/img/fr/rb_g1.webp" alt="Rollbow : un niveau avec quatre gobelets" width="330" height="587" loading="lazy" decoding="async"><img src="/img/fr/rb_g2.webp" alt="Rollbow : le menu principal sous l’arc-en-ciel" width="330" height="587" loading="lazy" decoding="async"><img src="/img/fr/rb_g3.webp" alt="Rollbow : le lancer du jour contre l’ordinateur" width="330" height="587" loading="lazy" decoding="async"><img src="/img/fr/rb_g4.webp" alt="Rollbow : le voyage à travers sept mondes" width="330" height="587" loading="lazy" decoding="async"></div>
+    </div>
+  </section>
+
+  <section class="rb-sec">
+    <div class="wrap">
+      <h2 class="rb-h">Questions et réponses</h2>
+      <div class="rb-faq"><details><summary>Quand sort Rollbow ?</summary><p>Rollbow est en test en ce moment. Ensuite, le jeu sera gratuit sur Google Play.</p></details><details><summary>Combien coûte Rollbow ?</summary><p>Rien. Tu peux jouer tous les niveaux sans rien acheter. Si tu veux, tu peux acheter des pièces ou « Sans pub ».</p></details><details><summary>Y a-t-il de la publicité ?</summary><p>Tu ne regardes des vidéos publicitaires que si tu le veux, contre une récompense. À partir du niveau 9, une courte pub peut apparaître entre deux parties, jamais pendant le lancer du jour. « Sans pub » la supprime pour toujours.</p></details><details><summary>Faut-il un compte ou internet ?</summary><p>Non. Rollbow fonctionne hors ligne et ne demande aucun compte.</p></details><details><summary>Rollbow existe-t-il aussi sur iPhone ?</summary><p>Pour l’instant, seulement sur Android.</p></details><details><summary>J’ai trouvé un bug. À qui le signaler ?</summary><p>Écris-moi à <a href="mailto:support@birdship.at">support@birdship.at</a>.</p></details></div>
+      <p class="small rb-links"><a href="https://birdshipproductions.com/wissenswelt-info/rollbow/">À propos de Rollbow</a><a href="https://birdshipproductions.com/wissenswelt-info/rollbow/datenschutz.html">Confidentialité de Rollbow</a></p>
+    </div>
+  </section>
 </div>
 </main>
 
@@ -96,7 +156,8 @@
   </div>
 </footer>
 
-<script src="/site.js?v=abc3a971" defer></script>
+<script src="/site.js?v=fce5b772" defer></script>
+<script src="/rollbow.js?v=fce5b772" defer></script>
 
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a4e361d4280d4030b78fdc2eeb79762f"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
