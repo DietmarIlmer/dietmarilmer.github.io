@@ -28,7 +28,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css?v=abc3a971">
+<link rel="preload" href="/fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=fce5b772">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Rollbow", "operatingSystem": "Android", "applicationCategory": "GameApplication", "description": "L’arcobaleno si è frantumato in tanti dadi colorati. Tu li rimetti in ordine nei bicchieri.", "url": "https://birdshipproductions.com/it/app/rollbow/", "inLanguage": "it", "image": "https://birdshipproductions.com/img/rb_icon.webp", "author": {"@id": "https://birdshipproductions.com/#org"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
 </head>
 <body>
@@ -57,25 +58,84 @@
 
 <main>
 <div class="view is-active" id="app-rollbow">
-  <section class="page-head"><div class="wrap"><p class="small back"><a href="/it/app/">← Tutte le app e i giochi</a></p></div></section>
-  <section class="app-page">
-    <div class="wrap app">
-      <div class="stack">
-        <div class="app-head">
-          <img loading="lazy" decoding="async" src="/img/rb_icon.webp" alt="Icona dell’app Rollbow: tre dadi sotto un arcobaleno" width="76" height="76">
-          <h1>Rollbow</h1>
-          <p>Gioco di dadi da ordinare <span class="chip soon">In test</span></p>
-        </div>
-        <p class="lead">L’arcobaleno si è frantumato in tanti dadi colorati. Tu li rimetti in ordine nei bicchieri. Un bicchiere pieno vale come nel poker coi dadi: cinque uguali fanno un Rollbow.</p>
-        <ul class="ticks">
-          <li>Oltre 600 livelli in 7 mondi</li>
-          <li>Lancio del giorno: ogni giorno gli stessi dadi per tutti</li>
-          <li>Funziona senza internet e non richiede account</li>
-        </ul>
-        <p class="muted">Non c’è ancora una data di uscita.</p>
+  <section class="page-head rb-top"><div class="wrap"><p class="small back"><a href="/it/app/">← Tutte le app e i giochi</a></p></div></section>
+  <section class="rb-hero" data-rb>
+    <div class="wrap rb-hero-in">
+      <div class="rb-copy">
+        <h1 class="rb-title">Rollbow</h1>
+        <p class="rb-tag">Impila i dadi. Fai l’arcobaleno.</p>
+        <p class="rb-lead">Il gioco di dadi che si gioca come un puzzle di ordinamento: gratis, offline e si impara in due minuti.</p>
+        <div class="btn-row"><a class="rbb go" href="#rb-probier">Provalo</a></div>
+        <p class="rb-soon">Rollbow è in fase di test. Presto il gioco sarà gratis su Google Play.</p>
+      </div>
+      <div class="rb-stage" aria-hidden="true"><span class="rb-arc"></span><span class="rb-die v1 h1" aria-hidden="true"><span class="pips"><i></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i></i></span></span><span class="rb-die v3 h2" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v4 h3" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span></div>
+    </div>
+  </section>
+
+  <section class="rb-sec rb-play" id="rb-probier">
+    <div class="wrap rb-play-in">
+      <div class="rb-play-copy">
+        <h2 class="rb-h">Gioca una partita</h2>
+        <p>Dieci lanci, quattro bicchieri, 100 punti da fare. Tocca un dado e poi il bicchiere in cui deve andare. Oppure trascinalo dentro.</p>
+      </div>
+      <div class="rb-game" data-rb-game>
+        <div class="rb-hud"><span><small>Lanci</small><b data-rolls>10</b></span><span class="rb-goal"></span><span><small>Punti</small><b data-score>0</b></span></div>
+        <div class="rb-cups"></div>
+        <div class="rb-hand"></div>
+        <p class="rb-msg" aria-live="polite"></p>
+        <div class="rb-act"><button type="button" class="rbb small" data-do="drop" hidden>Scarta</button><button type="button" class="rbb go" data-do="again" hidden>Ancora una volta</button></div>
+        <ul class="rb-words" hidden><li data-w="rolls">Lanci</li><li data-w="points">Punti</li><li data-w="goal">Fai {n} punti</li><li data-w="combo">Combo ×{m}</li><li data-w="stuck">Questo dado non va da nessuna parte</li><li data-w="pick">Ora tocca un bicchiere</li><li data-w="win">Livello superato!</li><li data-w="out">Lanci finiti!</li><li data-w="pickdie">Tocca prima un dado</li><li data-w="again">Ancora una volta</li><li data-w="retry">Riprova</li><li data-w="close">Per un soffio!</li><li data-w="cup">Bicchiere {n}</li><li data-w="die">Dado che mostra {n}</li><li data-w="empty">vuoto</li><li data-w="full">Liberi: {n}</li><li data-w="h_rollbow">Rollbow</li><li data-w="h_straight">Scala grande</li><li data-w="h_four">Poker</li><li data-w="h_full">Full</li><li data-w="h_small">Scala piccola</li><li data-w="h_three">Tris</li><li data-w="h_twopair">Doppia coppia</li></ul>
+      </div>
+      <div class="rb-play-rules">
+        <h3 class="rb-h3">Come si gioca</h3>
+        <ol class="rb-rules"><li>Metti ogni dado lanciato in un bicchiere.</li><li>Un dado va sullo stesso numero o su uno in meno: 3 su 3, oppure 3 su 2. Un bicchiere vuoto accetta qualsiasi dado.</li><li>Cinque dadi riempiono un bicchiere. Conta come nel poker con i dadi e si svuota.</li><li>Bicchieri pieni in lanci consecutivi aumentano la combo.</li></ol>
       </div>
     </div>
-  <div class="wrap app-gallery"><h2>Schermate</h2><div class="gallery"><img src="/img/it/rb_g1.webp" alt="Rollbow, schermata 1 di 4" width="330" height="587" loading="lazy" decoding="async"><img src="/img/it/rb_g2.webp" alt="Rollbow, schermata 2 di 4" width="330" height="587" loading="lazy" decoding="async"><img src="/img/it/rb_g3.webp" alt="Rollbow, schermata 3 di 4" width="330" height="587" loading="lazy" decoding="async"><img src="/img/it/rb_g4.webp" alt="Rollbow, schermata 4 di 4" width="330" height="587" loading="lazy" decoding="async"></div></div></section>
+  </section>
+
+  <section class="rb-sec rb-alt">
+    <div class="wrap">
+      <h2 class="rb-h">I bicchieri pieni valgono come al poker coi dadi</h2>
+      <p class="rb-sub">Punti: valore base + tutti i punti dei dadi</p>
+      <ul class="rb-hands"><li><span class="rb-stack"><span class="rb-die v4 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span><span class="rb-die v4 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span><span class="rb-die v4 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span><span class="rb-die v4 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span><span class="rb-die v4 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span></span><b>Rollbow</b><span class="rb-info">cinque dadi uguali</span><span class="rb-pts">100</span></li><li><span class="rb-stack"><span class="rb-die v1 small" aria-hidden="true"><span class="pips"><i></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i></i></span></span><span class="rb-die v2 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v3 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v4 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span><span class="rb-die v5 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i class=on></i><i></i><i class=on></i><i></i><i class=on></i></span></span></span><b>Scala grande</b><span class="rb-info">1-2-3-4-5 o 2-3-4-5-6</span><span class="rb-pts">80</span></li><li><span class="rb-stack"><span class="rb-die v3 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v3 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v3 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v3 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v4 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span></span><b>Poker</b><span class="rb-info">quattro dadi uguali</span><span class="rb-pts">50</span></li><li><span class="rb-stack"><span class="rb-die v2 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v2 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v2 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v3 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v3 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i></span></span></span><b>Full</b><span class="rb-info">tre e due uguali</span><span class="rb-pts">40</span></li><li><span class="rb-stack"><span class="rb-die v2 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v3 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v4 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span><span class="rb-die v5 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i class=on></i><i></i><i class=on></i><i></i><i class=on></i></span></span><span class="rb-die v5 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i class=on></i><i></i><i class=on></i><i></i><i class=on></i></span></span></span><b>Scala piccola</b><span class="rb-info">quattro in fila</span><span class="rb-pts">30</span></li><li><span class="rb-stack"><span class="rb-die v4 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span><span class="rb-die v4 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span><span class="rb-die v4 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span><span class="rb-die v5 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i class=on></i><i></i><i class=on></i><i></i><i class=on></i></span></span><span class="rb-die v6 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i class=on></i><i></i><i class=on></i><i class=on></i><i></i><i class=on></i></span></span></span><b>Tris</b><span class="rb-info">tre dadi uguali</span><span class="rb-pts">20</span></li><li><span class="rb-stack"><span class="rb-die v1 small" aria-hidden="true"><span class="pips"><i></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i></i></span></span><span class="rb-die v1 small" aria-hidden="true"><span class="pips"><i></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i></i></span></span><span class="rb-die v2 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v2 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v3 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i></span></span></span><b>Doppia coppia</b><span class="rb-info">due coppie</span><span class="rb-pts">15</span></li></ul>
+    </div>
+  </section>
+
+  <section class="rb-sec">
+    <div class="wrap rb-two">
+      <div>
+        <h2 class="rb-h">Cosa ti aspetta</h2>
+        <ul class="rb-ticks">
+          <li>Oltre 600 livelli in 7 mondi, dal prato fiorito alla Terra dell’arcobaleno</li>
+          <li>Lancio del giorno: gli stessi dadi per tutti, ogni giorno. Batti il computer e mantieni la serie.</li>
+          <li>Maratona: 30 lanci, più punti possibile</li>
+          <li>Bicchieri dorati, dadi d’oro, lucchetti e boss</li>
+          <li>Aiuti: rilancia, bacchetta magica e martello</li>
+          <li>9 stili di dadi da collezionare e un regalo ogni giorno</li>
+          <li>Funziona offline, senza account, in 9 lingue</li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="rb-h">Corretto</h2>
+        <p>Rollbow è gratis e si può finire senza acquisti. I video sono facoltativi e danno premi. Dal livello 9 può comparire una breve pubblicità tra due partite, mai nel lancio del giorno. «Senza pubblicità» la toglie per sempre.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="rb-sec rb-alt">
+    <div class="wrap">
+      <h2 class="rb-h">Immagini dall’app</h2>
+      <div class="gallery rb-gal" aria-label="Immagini di Rollbow"><img src="/img/it/rb_g1.webp" alt="Rollbow: un livello con quattro bicchieri" width="330" height="587" loading="lazy" decoding="async"><img src="/img/it/rb_g2.webp" alt="Rollbow: il menu principale sotto l’arcobaleno" width="330" height="587" loading="lazy" decoding="async"><img src="/img/it/rb_g3.webp" alt="Rollbow: il lancio del giorno contro il computer" width="330" height="587" loading="lazy" decoding="async"><img src="/img/it/rb_g4.webp" alt="Rollbow: il viaggio attraverso sette mondi" width="330" height="587" loading="lazy" decoding="async"></div>
+    </div>
+  </section>
+
+  <section class="rb-sec">
+    <div class="wrap">
+      <h2 class="rb-h">Domande e risposte</h2>
+      <div class="rb-faq"><details><summary>Quando esce Rollbow?</summary><p>Rollbow è in fase di test. Poi il gioco sarà gratis su Google Play.</p></details><details><summary>Quanto costa Rollbow?</summary><p>Niente. Puoi giocare tutti i livelli senza acquisti. Se vuoi, puoi comprare monete o «Senza pubblicità».</p></details><details><summary>Ci sono pubblicità?</summary><p>Guardi video pubblicitari solo se vuoi, in cambio di un premio. Dal livello 9 può comparire una breve pubblicità tra due partite, mai nel lancio del giorno. «Senza pubblicità» la toglie per sempre.</p></details><details><summary>Servono un account o internet?</summary><p>No. Rollbow funziona offline e non richiede un account.</p></details><details><summary>Rollbow c’è anche per iPhone?</summary><p>Per ora solo per Android.</p></details><details><summary>Ho trovato un errore. A chi lo segnalo?</summary><p>Scrivi a <a href="mailto:support@birdship.at">support@birdship.at</a>.</p></details></div>
+      <p class="small rb-links"><a href="https://birdshipproductions.com/wissenswelt-info/rollbow/">Informazioni su Rollbow</a><a href="https://birdshipproductions.com/wissenswelt-info/rollbow/datenschutz.html">Privacy di Rollbow</a></p>
+    </div>
+  </section>
 </div>
 </main>
 
@@ -96,7 +156,8 @@
   </div>
 </footer>
 
-<script src="/site.js?v=abc3a971" defer></script>
+<script src="/site.js?v=fce5b772" defer></script>
+<script src="/rollbow.js?v=fce5b772" defer></script>
 
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a4e361d4280d4030b78fdc2eeb79762f"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

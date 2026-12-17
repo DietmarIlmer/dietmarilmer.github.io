@@ -28,7 +28,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css?v=abc3a971">
+<link rel="preload" href="/fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=fce5b772">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Rollbow", "operatingSystem": "Android", "applicationCategory": "GameApplication", "description": "The rainbow has shattered into lots of colourful dice. You sort them back into the cups. A full cup scores as in dice poker: five of a kind is a Rollbow.", "url": "https://birdshipproductions.com/en/apps/rollbow/", "inLanguage": "en", "image": "https://birdshipproductions.com/img/rb_icon.webp", "author": {"@id": "https://birdshipproductions.com/#org"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
 </head>
 <body>
@@ -57,25 +58,84 @@
 
 <main>
 <div class="view is-active" id="app-rollbow">
-  <section class="page-head"><div class="wrap"><p class="small back"><a href="/en/apps/">← All apps and games</a></p></div></section>
-  <section class="app-page">
-    <div class="wrap app">
-      <div class="stack">
-        <div class="app-head">
-          <img loading="lazy" decoding="async" src="/img/rb_icon.webp" alt="Rollbow app icon: three dice under a rainbow" width="76" height="76">
-          <h1>Rollbow</h1>
-          <p>Dice sorting game <span class="chip soon">In testing</span></p>
-        </div>
-        <p class="lead">The rainbow has shattered into lots of colourful dice. You sort them back into the cups. A full cup scores as in dice poker: five of a kind is a Rollbow.</p>
-        <ul class="ticks">
-          <li>More than 600 levels in 7 worlds</li>
-          <li>Daily Roll: the same dice for everyone, every day</li>
-          <li>Works without internet and needs no account</li>
-        </ul>
-        <p class="muted">There is no release date yet.</p>
+  <section class="page-head rb-top"><div class="wrap"><p class="small back"><a href="/en/apps/">← All apps and games</a></p></div></section>
+  <section class="rb-hero" data-rb>
+    <div class="wrap rb-hero-in">
+      <div class="rb-copy">
+        <h1 class="rb-title">Rollbow</h1>
+        <p class="rb-tag">Stack the dice. Score the rainbow.</p>
+        <p class="rb-lead">The dice game that plays like a sort puzzle: free, offline and learned in two minutes.</p>
+        <div class="btn-row"><a class="rbb go" href="#rb-probier">Try it</a></div>
+        <p class="rb-soon">Rollbow is in testing right now. Soon the game will be free on Google Play.</p>
+      </div>
+      <div class="rb-stage" aria-hidden="true"><span class="rb-arc"></span><span class="rb-die v1 h1" aria-hidden="true"><span class="pips"><i></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i></i></span></span><span class="rb-die v3 h2" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v4 h3" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span></div>
+    </div>
+  </section>
+
+  <section class="rb-sec rb-play" id="rb-probier">
+    <div class="wrap rb-play-in">
+      <div class="rb-play-copy">
+        <h2 class="rb-h">Play a round</h2>
+        <p>Ten rolls, four cups, 100 points to win. Tap a die, then the cup it should go into. Or drag it in.</p>
+      </div>
+      <div class="rb-game" data-rb-game>
+        <div class="rb-hud"><span><small>Rolls</small><b data-rolls>10</b></span><span class="rb-goal"></span><span><small>Points</small><b data-score>0</b></span></div>
+        <div class="rb-cups"></div>
+        <div class="rb-hand"></div>
+        <p class="rb-msg" aria-live="polite"></p>
+        <div class="rb-act"><button type="button" class="rbb small" data-do="drop" hidden>Drop</button><button type="button" class="rbb go" data-do="again" hidden>Play again</button></div>
+        <ul class="rb-words" hidden><li data-w="rolls">Rolls</li><li data-w="points">Points</li><li data-w="goal">Score {n} points</li><li data-w="combo">Combo ×{m}</li><li data-w="stuck">This die fits nowhere</li><li data-w="pick">Now tap a cup</li><li data-w="win">Level complete!</li><li data-w="out">Out of rolls!</li><li data-w="pickdie">Tap a die first</li><li data-w="again">Play again</li><li data-w="retry">Try again</li><li data-w="close">So close!</li><li data-w="cup">Cup {n}</li><li data-w="die">Die showing {n}</li><li data-w="empty">empty</li><li data-w="full">{n} free</li><li data-w="h_rollbow">Rollbow</li><li data-w="h_straight">Large Straight</li><li data-w="h_four">Four of a Kind</li><li data-w="h_full">Full House</li><li data-w="h_small">Small Straight</li><li data-w="h_three">Three of a Kind</li><li data-w="h_twopair">Two Pairs</li></ul>
+      </div>
+      <div class="rb-play-rules">
+        <h3 class="rb-h3">How to play</h3>
+        <ol class="rb-rules"><li>Put each rolled die into a cup.</li><li>A die fits on the same number or on one less: 3 on 3, or 3 on 2. Empty cups take any die.</li><li>Five dice fill a cup. It scores like dice poker and empties.</li><li>Full cups in rolls one after another raise the combo.</li></ol>
       </div>
     </div>
-  <div class="wrap app-gallery"><h2>Screenshots</h2><div class="gallery"><img src="/img/en/rb_g1.webp" alt="Rollbow, screenshot 1 of 4" width="330" height="587" loading="lazy" decoding="async"><img src="/img/en/rb_g2.webp" alt="Rollbow, screenshot 2 of 4" width="330" height="587" loading="lazy" decoding="async"><img src="/img/en/rb_g3.webp" alt="Rollbow, screenshot 3 of 4" width="330" height="587" loading="lazy" decoding="async"><img src="/img/en/rb_g4.webp" alt="Rollbow, screenshot 4 of 4" width="330" height="587" loading="lazy" decoding="async"></div></div></section>
+  </section>
+
+  <section class="rb-sec rb-alt">
+    <div class="wrap">
+      <h2 class="rb-h">Full cups score like dice poker</h2>
+      <p class="rb-sub">Points: base + all pips</p>
+      <ul class="rb-hands"><li><span class="rb-stack"><span class="rb-die v4 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span><span class="rb-die v4 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span><span class="rb-die v4 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span><span class="rb-die v4 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span><span class="rb-die v4 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span></span><b>Rollbow</b><span class="rb-info">five equal dice</span><span class="rb-pts">100</span></li><li><span class="rb-stack"><span class="rb-die v1 small" aria-hidden="true"><span class="pips"><i></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i></i></span></span><span class="rb-die v2 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v3 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v4 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span><span class="rb-die v5 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i class=on></i><i></i><i class=on></i><i></i><i class=on></i></span></span></span><b>Large Straight</b><span class="rb-info">1-2-3-4-5 or 2-3-4-5-6</span><span class="rb-pts">80</span></li><li><span class="rb-stack"><span class="rb-die v3 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v3 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v3 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v3 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v4 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span></span><b>Four of a Kind</b><span class="rb-info">four equal dice</span><span class="rb-pts">50</span></li><li><span class="rb-stack"><span class="rb-die v2 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v2 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v2 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v3 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v3 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i></span></span></span><b>Full House</b><span class="rb-info">three and two equal dice</span><span class="rb-pts">40</span></li><li><span class="rb-stack"><span class="rb-die v2 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v3 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v4 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span><span class="rb-die v5 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i class=on></i><i></i><i class=on></i><i></i><i class=on></i></span></span><span class="rb-die v5 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i class=on></i><i></i><i class=on></i><i></i><i class=on></i></span></span></span><b>Small Straight</b><span class="rb-info">four in a row</span><span class="rb-pts">30</span></li><li><span class="rb-stack"><span class="rb-die v4 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span><span class="rb-die v4 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span><span class="rb-die v4 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span><span class="rb-die v5 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i class=on></i><i></i><i class=on></i><i></i><i class=on></i></span></span><span class="rb-die v6 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i class=on></i><i></i><i class=on></i><i class=on></i><i></i><i class=on></i></span></span></span><b>Three of a Kind</b><span class="rb-info">three equal dice</span><span class="rb-pts">20</span></li><li><span class="rb-stack"><span class="rb-die v1 small" aria-hidden="true"><span class="pips"><i></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i></i></span></span><span class="rb-die v1 small" aria-hidden="true"><span class="pips"><i></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i></i></span></span><span class="rb-die v2 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v2 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v3 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i></span></span></span><b>Two Pairs</b><span class="rb-info">two pairs</span><span class="rb-pts">15</span></li></ul>
+    </div>
+  </section>
+
+  <section class="rb-sec">
+    <div class="wrap rb-two">
+      <div>
+        <h2 class="rb-h">What’s inside</h2>
+        <ul class="rb-ticks">
+          <li>600+ levels in 7 worlds, from the flower meadow to Rainbow Land</li>
+          <li>Daily Roll: the same dice for everyone, every day. Beat the computer and keep your streak.</li>
+          <li>Marathon: 30 rolls, as many points as you can</li>
+          <li>Golden cups, gold dice, locks and bosses</li>
+          <li>Helpers: reroll, magic wand and hammer</li>
+          <li>9 dice designs to collect and a daily gift</li>
+          <li>Plays offline, no account needed, in 9 languages</li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="rb-h">Fair</h2>
+        <p>Rollbow is free and can be completed without purchases. You choose to watch videos for rewards. From level 9 a short ad may appear between two rounds, never in the Daily Roll. “No ads” removes it for good.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="rb-sec rb-alt">
+    <div class="wrap">
+      <h2 class="rb-h">Pictures from the app</h2>
+      <div class="gallery rb-gal" aria-label="Pictures from Rollbow"><img src="/img/en/rb_g1.webp" alt="Rollbow: a level with four cups" width="330" height="587" loading="lazy" decoding="async"><img src="/img/en/rb_g2.webp" alt="Rollbow: the main menu under the rainbow" width="330" height="587" loading="lazy" decoding="async"><img src="/img/en/rb_g3.webp" alt="Rollbow: the Daily Roll against the computer" width="330" height="587" loading="lazy" decoding="async"><img src="/img/en/rb_g4.webp" alt="Rollbow: the journey through seven worlds" width="330" height="587" loading="lazy" decoding="async"></div>
+    </div>
+  </section>
+
+  <section class="rb-sec">
+    <div class="wrap">
+      <h2 class="rb-h">Questions and answers</h2>
+      <div class="rb-faq"><details><summary>When does Rollbow come out?</summary><p>Rollbow is in testing right now. After that, the game will be free on Google Play.</p></details><details><summary>How much does Rollbow cost?</summary><p>Nothing. You can play every level without buying anything. If you like, you can buy coins or “No ads”.</p></details><details><summary>Are there ads?</summary><p>You only watch ad videos if you choose to, for a reward. From level 9 a short ad may appear between two rounds, never in the Daily Roll. “No ads” removes it for good.</p></details><details><summary>Do I need an account or internet?</summary><p>No. Rollbow plays offline and needs no account.</p></details><details><summary>Is Rollbow also available for iPhone?</summary><p>For now, only for Android.</p></details><details><summary>I found a bug. Where do I report it?</summary><p>Please write to <a href="mailto:support@birdship.at">support@birdship.at</a>.</p></details></div>
+      <p class="small rb-links"><a href="https://birdshipproductions.com/wissenswelt-info/rollbow/">About Rollbow</a><a href="https://birdshipproductions.com/wissenswelt-info/rollbow/datenschutz.html">Rollbow privacy policy</a></p>
+    </div>
+  </section>
 </div>
 </main>
 
@@ -96,7 +156,8 @@
   </div>
 </footer>
 
-<script src="/site.js?v=abc3a971" defer></script>
+<script src="/site.js?v=fce5b772" defer></script>
+<script src="/rollbow.js?v=fce5b772" defer></script>
 
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a4e361d4280d4030b78fdc2eeb79762f"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

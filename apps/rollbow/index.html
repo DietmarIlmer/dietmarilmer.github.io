@@ -28,7 +28,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css?v=abc3a971">
+<link rel="preload" href="/fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=fce5b772">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Rollbow", "operatingSystem": "Android", "applicationCategory": "GameApplication", "description": "Der Regenbogen ist in lauter bunte Würfel zersprungen. Du sortierst sie zurück in die Becher.", "url": "https://birdshipproductions.com/apps/rollbow/", "inLanguage": "de-AT", "image": "https://birdshipproductions.com/img/rb_icon.webp", "author": {"@id": "https://birdshipproductions.com/#org"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
 </head>
 <body>
@@ -57,25 +58,84 @@
 
 <main>
 <div class="view is-active" id="app-rollbow">
-  <section class="page-head"><div class="wrap"><p class="small back"><a href="/apps/">← Alle Apps und Spiele</a></p></div></section>
-  <section class="app-page">
-    <div class="wrap app">
-      <div class="stack">
-        <div class="app-head">
-          <img loading="lazy" decoding="async" src="/img/rb_icon.webp" alt="App-Symbol von Rollbow: drei Würfel unter einem Regenbogen" width="76" height="76">
-          <h1>Rollbow</h1>
-          <p>Würfel-Sortierspiel <span class="chip soon">Im Test</span></p>
-        </div>
-        <p class="lead">Der Regenbogen ist in lauter bunte Würfel zersprungen. Du sortierst sie zurück in die Becher. Ein voller Becher zählt wie beim Würfelpoker: Fünf gleiche sind ein Rollbow.</p>
-        <ul class="ticks">
-          <li>Über 600 Level in 7 Welten</li>
-          <li>Tageswurf: jeden Tag dieselben Würfel für alle</li>
-          <li>Läuft ohne Internet und braucht kein Konto</li>
-        </ul>
-        <p class="muted">Einen Termin gibt es noch nicht.</p>
+  <section class="page-head rb-top"><div class="wrap"><p class="small back"><a href="/apps/">← Alle Apps und Spiele</a></p></div></section>
+  <section class="rb-hero" data-rb>
+    <div class="wrap rb-hero-in">
+      <div class="rb-copy">
+        <h1 class="rb-title">Rollbow</h1>
+        <p class="rb-tag">Würfel stapeln. Regenbogen werten.</p>
+        <p class="rb-lead">Das Würfelspiel, das sich wie ein Sortier-Puzzle spielt: kostenlos, ohne Internet und in zwei Minuten gelernt.</p>
+        <div class="btn-row"><a class="rbb go" href="#rb-probier">Probier es aus</a></div>
+        <p class="rb-soon">Rollbow ist gerade im Test. Bald gibt es das Spiel kostenlos bei Google Play.</p>
+      </div>
+      <div class="rb-stage" aria-hidden="true"><span class="rb-arc"></span><span class="rb-die v1 h1" aria-hidden="true"><span class="pips"><i></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i></i></span></span><span class="rb-die v3 h2" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v4 h3" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span></div>
+    </div>
+  </section>
+
+  <section class="rb-sec rb-play" id="rb-probier">
+    <div class="wrap rb-play-in">
+      <div class="rb-play-copy">
+        <h2 class="rb-h">Probier eine Runde</h2>
+        <p>Zehn Würfe, vier Becher, 100 Punkte als Ziel. Tipp einen Würfel an und dann den Becher, in den er soll. Oder zieh ihn hinein.</p>
+      </div>
+      <div class="rb-game" data-rb-game>
+        <div class="rb-hud"><span><small>Würfe</small><b data-rolls>10</b></span><span class="rb-goal"></span><span><small>Punkte</small><b data-score>0</b></span></div>
+        <div class="rb-cups"></div>
+        <div class="rb-hand"></div>
+        <p class="rb-msg" aria-live="polite"></p>
+        <div class="rb-act"><button type="button" class="rbb small" data-do="drop" hidden>Weg damit</button><button type="button" class="rbb go" data-do="again" hidden>Nochmal</button></div>
+        <ul class="rb-words" hidden><li data-w="rolls">Würfe</li><li data-w="points">Punkte</li><li data-w="goal">{n} Punkte holen</li><li data-w="combo">Kombo ×{m}</li><li data-w="stuck">Dieser Würfel passt nirgends</li><li data-w="pick">Jetzt einen Becher antippen</li><li data-w="win">Geschafft!</li><li data-w="out">Keine Würfe mehr!</li><li data-w="pickdie">Tippe zuerst einen Würfel an</li><li data-w="again">Nochmal</li><li data-w="retry">Nochmal versuchen</li><li data-w="close">So knapp!</li><li data-w="cup">Becher {n}</li><li data-w="die">Würfel mit {n}</li><li data-w="empty">leer</li><li data-w="full">Noch {n} frei</li><li data-w="h_rollbow">Rollbow</li><li data-w="h_straight">Große Straße</li><li data-w="h_four">Viererpasch</li><li data-w="h_full">Full House</li><li data-w="h_small">Kleine Straße</li><li data-w="h_three">Dreierpasch</li><li data-w="h_twopair">Zwei Paare</li></ul>
+      </div>
+      <div class="rb-play-rules">
+        <h3 class="rb-h3">So geht’s</h3>
+        <ol class="rb-rules"><li>Lege jeden gewürfelten Würfel in einen Becher.</li><li>Ein Würfel passt auf die gleiche Zahl oder auf eins weniger: 3 auf 3 oder 3 auf 2. Leere Becher nehmen jeden Würfel.</li><li>Fünf Würfel machen einen Becher voll. Er wertet wie beim Würfelpoker und leert sich.</li><li>Volle Becher in Würfen hintereinander erhöhen die Kombo.</li></ol>
       </div>
     </div>
-  <div class="wrap app-gallery"><h2>Bildschirmfotos</h2><div class="gallery"><img src="/img/rb_g1.webp" alt="Rollbow, Bild 1 von 4" width="330" height="587" loading="lazy" decoding="async"><img src="/img/rb_g2.webp" alt="Rollbow, Bild 2 von 4" width="330" height="587" loading="lazy" decoding="async"><img src="/img/rb_g3.webp" alt="Rollbow, Bild 3 von 4" width="330" height="587" loading="lazy" decoding="async"><img src="/img/rb_g4.webp" alt="Rollbow, Bild 4 von 4" width="330" height="587" loading="lazy" decoding="async"></div></div></section>
+  </section>
+
+  <section class="rb-sec rb-alt">
+    <div class="wrap">
+      <h2 class="rb-h">Volle Becher werten wie beim Würfelpoker</h2>
+      <p class="rb-sub">Punkte: Grundwert + alle Augen</p>
+      <ul class="rb-hands"><li><span class="rb-stack"><span class="rb-die v4 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span><span class="rb-die v4 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span><span class="rb-die v4 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span><span class="rb-die v4 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span><span class="rb-die v4 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span></span><b>Rollbow</b><span class="rb-info">fünf gleiche Würfel</span><span class="rb-pts">100</span></li><li><span class="rb-stack"><span class="rb-die v1 small" aria-hidden="true"><span class="pips"><i></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i></i></span></span><span class="rb-die v2 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v3 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v4 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span><span class="rb-die v5 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i class=on></i><i></i><i class=on></i><i></i><i class=on></i></span></span></span><b>Große Straße</b><span class="rb-info">1-2-3-4-5 oder 2-3-4-5-6</span><span class="rb-pts">80</span></li><li><span class="rb-stack"><span class="rb-die v3 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v3 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v3 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v3 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v4 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span></span><b>Viererpasch</b><span class="rb-info">vier gleiche Würfel</span><span class="rb-pts">50</span></li><li><span class="rb-stack"><span class="rb-die v2 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v2 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v2 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v3 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v3 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i></span></span></span><b>Full House</b><span class="rb-info">drei und zwei gleiche</span><span class="rb-pts">40</span></li><li><span class="rb-stack"><span class="rb-die v2 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v3 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v4 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span><span class="rb-die v5 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i class=on></i><i></i><i class=on></i><i></i><i class=on></i></span></span><span class="rb-die v5 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i class=on></i><i></i><i class=on></i><i></i><i class=on></i></span></span></span><b>Kleine Straße</b><span class="rb-info">vier in einer Reihe</span><span class="rb-pts">30</span></li><li><span class="rb-stack"><span class="rb-die v4 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span><span class="rb-die v4 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span><span class="rb-die v4 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span><span class="rb-die v5 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i class=on></i><i></i><i class=on></i><i></i><i class=on></i></span></span><span class="rb-die v6 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i class=on></i><i></i><i class=on></i><i class=on></i><i></i><i class=on></i></span></span></span><b>Dreierpasch</b><span class="rb-info">drei gleiche Würfel</span><span class="rb-pts">20</span></li><li><span class="rb-stack"><span class="rb-die v1 small" aria-hidden="true"><span class="pips"><i></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i></i></span></span><span class="rb-die v1 small" aria-hidden="true"><span class="pips"><i></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i></i></span></span><span class="rb-die v2 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v2 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v3 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i></span></span></span><b>Zwei Paare</b><span class="rb-info">zwei Paare</span><span class="rb-pts">15</span></li></ul>
+    </div>
+  </section>
+
+  <section class="rb-sec">
+    <div class="wrap rb-two">
+      <div>
+        <h2 class="rb-h">Das erwartet dich</h2>
+        <ul class="rb-ticks">
+          <li>Über 600 Level in 7 Welten, von der Blumenwiese bis ins Regenbogenland</li>
+          <li>Tageswurf: Jeden Tag dieselben Würfel für alle. Schlag den Computer und halte deine Serie.</li>
+          <li>Marathon: 30 Würfe, so viele Punkte wie möglich</li>
+          <li>Goldene Becher, goldene Würfel, Schlösser und Bosse</li>
+          <li>Helfer: neu würfeln, Zauberstab und Hammer</li>
+          <li>9 Würfel-Designs zum Sammeln und ein tägliches Geschenk</li>
+          <li>Läuft ohne Internet, braucht kein Konto, in 9 Sprachen</li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="rb-h">Fair</h2>
+        <p>Rollbow ist kostenlos und lässt sich ohne Käufe durchspielen. Werbevideos schaust du freiwillig gegen eine Belohnung. Ab Level 9 kommt gelegentlich eine kurze Werbung zwischen zwei Runden, nie im Tageswurf. Mit „Ohne Werbung“ ist sie dauerhaft weg.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="rb-sec rb-alt">
+    <div class="wrap">
+      <h2 class="rb-h">Bilder aus der App</h2>
+      <div class="gallery rb-gal" aria-label="Bilder aus Rollbow"><img src="/img/rb_g1.webp" alt="Rollbow: ein Level mit vier Bechern" width="330" height="587" loading="lazy" decoding="async"><img src="/img/rb_g2.webp" alt="Rollbow: das Hauptmenü unter dem Regenbogen" width="330" height="587" loading="lazy" decoding="async"><img src="/img/rb_g3.webp" alt="Rollbow: der Tageswurf gegen den Computer" width="330" height="587" loading="lazy" decoding="async"><img src="/img/rb_g4.webp" alt="Rollbow: die Reise durch sieben Welten" width="330" height="587" loading="lazy" decoding="async"></div>
+    </div>
+  </section>
+
+  <section class="rb-sec">
+    <div class="wrap">
+      <h2 class="rb-h">Fragen und Antworten</h2>
+      <div class="rb-faq"><details><summary>Wann erscheint Rollbow?</summary><p>Rollbow ist gerade im Test. Danach gibt es das Spiel kostenlos bei Google Play.</p></details><details><summary>Was kostet Rollbow?</summary><p>Nichts. Du kannst alle Level ohne Käufe spielen. Wer möchte, kauft Münzen oder „Ohne Werbung“.</p></details><details><summary>Gibt es Werbung?</summary><p>Werbevideos schaust du nur freiwillig gegen eine Belohnung. Ab Level 9 kommt gelegentlich eine kurze Werbung zwischen zwei Runden, nie im Tageswurf. Mit „Ohne Werbung“ ist sie dauerhaft weg.</p></details><details><summary>Brauche ich ein Konto oder Internet?</summary><p>Nein. Rollbow läuft ohne Internet und braucht kein Konto.</p></details><details><summary>Gibt es Rollbow auch fürs iPhone?</summary><p>Vorerst nur für Android.</p></details><details><summary>Ich habe einen Fehler gefunden. Wohin damit?</summary><p>Schreib bitte an <a href="mailto:support@birdship.at">support@birdship.at</a>.</p></details></div>
+      <p class="small rb-links"><a href="https://birdshipproductions.com/wissenswelt-info/rollbow/">Über Rollbow</a><a href="https://birdshipproductions.com/wissenswelt-info/rollbow/datenschutz.html">Datenschutz von Rollbow</a></p>
+    </div>
+  </section>
 </div>
 </main>
 
@@ -96,7 +156,8 @@
   </div>
 </footer>
 
-<script src="/site.js?v=abc3a971" defer></script>
+<script src="/site.js?v=fce5b772" defer></script>
+<script src="/rollbow.js?v=fce5b772" defer></script>
 
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a4e361d4280d4030b78fdc2eeb79762f"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

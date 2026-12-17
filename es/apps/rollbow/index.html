@@ -28,7 +28,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css?v=abc3a971">
+<link rel="preload" href="/fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=fce5b772">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Rollbow", "operatingSystem": "Android", "applicationCategory": "GameApplication", "description": "El arcoíris se ha roto en un montón de dados de colores. Tú los ordenas de nuevo en los vasos.", "url": "https://birdshipproductions.com/es/apps/rollbow/", "inLanguage": "es", "image": "https://birdshipproductions.com/img/rb_icon.webp", "author": {"@id": "https://birdshipproductions.com/#org"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
 </head>
 <body>
@@ -57,25 +58,84 @@
 
 <main>
 <div class="view is-active" id="app-rollbow">
-  <section class="page-head"><div class="wrap"><p class="small back"><a href="/es/apps/">← Todas las apps y juegos</a></p></div></section>
-  <section class="app-page">
-    <div class="wrap app">
-      <div class="stack">
-        <div class="app-head">
-          <img loading="lazy" decoding="async" src="/img/rb_icon.webp" alt="Icono de la app Rollbow: tres dados bajo un arcoíris" width="76" height="76">
-          <h1>Rollbow</h1>
-          <p>Juego de ordenar dados <span class="chip soon">En pruebas</span></p>
-        </div>
-        <p class="lead">El arcoíris se ha roto en un montón de dados de colores. Tú los ordenas de nuevo en los vasos. Un vaso lleno puntúa como en el póker de dados: cinco iguales son un Rollbow.</p>
-        <ul class="ticks">
-          <li>Más de 600 niveles en 7 mundos</li>
-          <li>Tirada diaria: cada día los mismos dados para todos</li>
-          <li>Funciona sin internet y no necesita cuenta</li>
-        </ul>
-        <p class="muted">Todavía no hay fecha de lanzamiento.</p>
+  <section class="page-head rb-top"><div class="wrap"><p class="small back"><a href="/es/apps/">← Todas las apps y juegos</a></p></div></section>
+  <section class="rb-hero" data-rb>
+    <div class="wrap rb-hero-in">
+      <div class="rb-copy">
+        <h1 class="rb-title">Rollbow</h1>
+        <p class="rb-tag">Apila los dados. Consigue el arcoíris.</p>
+        <p class="rb-lead">El juego de dados que se juega como un puzle de ordenar: gratis, sin internet y se aprende en dos minutos.</p>
+        <div class="btn-row"><a class="rbb go" href="#rb-probier">Pruébalo</a></div>
+        <p class="rb-soon">Rollbow está en pruebas. Pronto el juego estará gratis en Google Play.</p>
+      </div>
+      <div class="rb-stage" aria-hidden="true"><span class="rb-arc"></span><span class="rb-die v1 h1" aria-hidden="true"><span class="pips"><i></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i></i></span></span><span class="rb-die v3 h2" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v4 h3" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span></div>
+    </div>
+  </section>
+
+  <section class="rb-sec rb-play" id="rb-probier">
+    <div class="wrap rb-play-in">
+      <div class="rb-play-copy">
+        <h2 class="rb-h">Juega una partida</h2>
+        <p>Diez tiradas, cuatro vasos y 100 puntos de meta. Toca un dado y luego el vaso donde debe ir. O arrástralo dentro.</p>
+      </div>
+      <div class="rb-game" data-rb-game>
+        <div class="rb-hud"><span><small>Tiradas</small><b data-rolls>10</b></span><span class="rb-goal"></span><span><small>Puntos</small><b data-score>0</b></span></div>
+        <div class="rb-cups"></div>
+        <div class="rb-hand"></div>
+        <p class="rb-msg" aria-live="polite"></p>
+        <div class="rb-act"><button type="button" class="rbb small" data-do="drop" hidden>Descartar</button><button type="button" class="rbb go" data-do="again" hidden>Otra vez</button></div>
+        <ul class="rb-words" hidden><li data-w="rolls">Tiradas</li><li data-w="points">Puntos</li><li data-w="goal">Consigue {n} puntos</li><li data-w="combo">Combo ×{m}</li><li data-w="stuck">Este dado no cabe en ningún sitio</li><li data-w="pick">Ahora toca un vaso</li><li data-w="win">¡Nivel superado!</li><li data-w="out">¡Sin tiradas!</li><li data-w="pickdie">Toca primero un dado</li><li data-w="again">Otra vez</li><li data-w="retry">Reintentar</li><li data-w="close">¡Por muy poco!</li><li data-w="cup">Vaso {n}</li><li data-w="die">Dado que muestra {n}</li><li data-w="empty">vacío</li><li data-w="full">Libres: {n}</li><li data-w="h_rollbow">Rollbow</li><li data-w="h_straight">Escalera grande</li><li data-w="h_four">Póker</li><li data-w="h_full">Full</li><li data-w="h_small">Escalera pequeña</li><li data-w="h_three">Trío</li><li data-w="h_twopair">Doble pareja</li></ul>
+      </div>
+      <div class="rb-play-rules">
+        <h3 class="rb-h3">Cómo se juega</h3>
+        <ol class="rb-rules"><li>Pon cada dado que tires en un vaso.</li><li>Un dado va sobre el mismo número o sobre uno menos: 3 sobre 3, o 3 sobre 2. Un vaso vacío acepta cualquiera.</li><li>Cinco dados llenan un vaso. Puntúa como en el póker de dados y se vacía.</li><li>Llenar vasos en tiradas seguidas sube el combo.</li></ol>
       </div>
     </div>
-  <div class="wrap app-gallery"><h2>Capturas de pantalla</h2><div class="gallery"><img src="/img/es/rb_g1.webp" alt="Rollbow, captura 1 de 4" width="330" height="587" loading="lazy" decoding="async"><img src="/img/es/rb_g2.webp" alt="Rollbow, captura 2 de 4" width="330" height="587" loading="lazy" decoding="async"><img src="/img/es/rb_g3.webp" alt="Rollbow, captura 3 de 4" width="330" height="587" loading="lazy" decoding="async"><img src="/img/es/rb_g4.webp" alt="Rollbow, captura 4 de 4" width="330" height="587" loading="lazy" decoding="async"></div></div></section>
+  </section>
+
+  <section class="rb-sec rb-alt">
+    <div class="wrap">
+      <h2 class="rb-h">Los vasos llenos puntúan como en el póker de dados</h2>
+      <p class="rb-sub">Puntos: valor base + todos los puntos de los dados</p>
+      <ul class="rb-hands"><li><span class="rb-stack"><span class="rb-die v4 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span><span class="rb-die v4 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span><span class="rb-die v4 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span><span class="rb-die v4 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span><span class="rb-die v4 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span></span><b>Rollbow</b><span class="rb-info">cinco dados iguales</span><span class="rb-pts">100</span></li><li><span class="rb-stack"><span class="rb-die v1 small" aria-hidden="true"><span class="pips"><i></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i></i></span></span><span class="rb-die v2 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v3 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v4 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span><span class="rb-die v5 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i class=on></i><i></i><i class=on></i><i></i><i class=on></i></span></span></span><b>Escalera grande</b><span class="rb-info">1-2-3-4-5 o 2-3-4-5-6</span><span class="rb-pts">80</span></li><li><span class="rb-stack"><span class="rb-die v3 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v3 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v3 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v3 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v4 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span></span><b>Póker</b><span class="rb-info">cuatro dados iguales</span><span class="rb-pts">50</span></li><li><span class="rb-stack"><span class="rb-die v2 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v2 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v2 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v3 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v3 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i></span></span></span><b>Full</b><span class="rb-info">tres y dos iguales</span><span class="rb-pts">40</span></li><li><span class="rb-stack"><span class="rb-die v2 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v3 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v4 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span><span class="rb-die v5 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i class=on></i><i></i><i class=on></i><i></i><i class=on></i></span></span><span class="rb-die v5 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i class=on></i><i></i><i class=on></i><i></i><i class=on></i></span></span></span><b>Escalera pequeña</b><span class="rb-info">cuatro seguidos</span><span class="rb-pts">30</span></li><li><span class="rb-stack"><span class="rb-die v4 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span><span class="rb-die v4 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span><span class="rb-die v4 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i class=on></i></span></span><span class="rb-die v5 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i></i><i class=on></i><i></i><i class=on></i><i></i><i class=on></i></span></span><span class="rb-die v6 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i class=on></i><i class=on></i><i></i><i class=on></i><i class=on></i><i></i><i class=on></i></span></span></span><b>Trío</b><span class="rb-info">tres dados iguales</span><span class="rb-pts">20</span></li><li><span class="rb-stack"><span class="rb-die v1 small" aria-hidden="true"><span class="pips"><i></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i></i></span></span><span class="rb-die v1 small" aria-hidden="true"><span class="pips"><i></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i></i></span></span><span class="rb-die v2 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v2 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=on></i></span></span><span class="rb-die v3 small" aria-hidden="true"><span class="pips"><i class=on></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i class=on></i></span></span></span><b>Doble pareja</b><span class="rb-info">dos parejas</span><span class="rb-pts">15</span></li></ul>
+    </div>
+  </section>
+
+  <section class="rb-sec">
+    <div class="wrap rb-two">
+      <div>
+        <h2 class="rb-h">Lo que te espera</h2>
+        <ul class="rb-ticks">
+          <li>Más de 600 niveles en 7 mundos, del prado de flores a la Tierra del Arcoíris</li>
+          <li>Tirada del día: los mismos dados para todos, cada día. Gana al ordenador y mantén tu racha.</li>
+          <li>Maratón: 30 tiradas, todos los puntos que puedas</li>
+          <li>Vasos dorados, dados de oro, candados y jefes</li>
+          <li>Ayudas: volver a tirar, varita mágica y martillo</li>
+          <li>9 diseños de dados para coleccionar y un regalo diario</li>
+          <li>Funciona sin conexión y sin cuenta, en 9 idiomas</li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="rb-h">Justo</h2>
+        <p>Rollbow es gratis y se puede terminar sin compras. Los vídeos son opcionales y dan recompensas. Desde el nivel 9 puede aparecer un anuncio corto entre dos partidas, nunca en la tirada del día. «Sin anuncios» lo quita para siempre.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="rb-sec rb-alt">
+    <div class="wrap">
+      <h2 class="rb-h">Imágenes de la app</h2>
+      <div class="gallery rb-gal" aria-label="Imágenes de Rollbow"><img src="/img/es/rb_g1.webp" alt="Rollbow: un nivel con cuatro vasos" width="330" height="587" loading="lazy" decoding="async"><img src="/img/es/rb_g2.webp" alt="Rollbow: el menú principal bajo el arcoíris" width="330" height="587" loading="lazy" decoding="async"><img src="/img/es/rb_g3.webp" alt="Rollbow: la tirada del día contra el ordenador" width="330" height="587" loading="lazy" decoding="async"><img src="/img/es/rb_g4.webp" alt="Rollbow: el viaje por siete mundos" width="330" height="587" loading="lazy" decoding="async"></div>
+    </div>
+  </section>
+
+  <section class="rb-sec">
+    <div class="wrap">
+      <h2 class="rb-h">Preguntas y respuestas</h2>
+      <div class="rb-faq"><details><summary>¿Cuándo sale Rollbow?</summary><p>Rollbow está en pruebas. Después, el juego estará gratis en Google Play.</p></details><details><summary>¿Cuánto cuesta Rollbow?</summary><p>Nada. Puedes jugar todos los niveles sin comprar nada. Si quieres, puedes comprar monedas o «Sin anuncios».</p></details><details><summary>¿Hay anuncios?</summary><p>Solo ves vídeos de anuncios si quieres, a cambio de una recompensa. Desde el nivel 9 puede aparecer un anuncio corto entre dos partidas, nunca en la tirada del día. «Sin anuncios» lo quita para siempre.</p></details><details><summary>¿Necesito una cuenta o internet?</summary><p>No. Rollbow funciona sin internet y no necesita cuenta.</p></details><details><summary>¿Está Rollbow también para iPhone?</summary><p>De momento, solo para Android.</p></details><details><summary>He encontrado un error. ¿Dónde lo comunico?</summary><p>Escribe a <a href="mailto:support@birdship.at">support@birdship.at</a>.</p></details></div>
+      <p class="small rb-links"><a href="https://birdshipproductions.com/wissenswelt-info/rollbow/">Acerca de Rollbow</a><a href="https://birdshipproductions.com/wissenswelt-info/rollbow/datenschutz.html">Privacidad de Rollbow</a></p>
+    </div>
+  </section>
 </div>
 </main>
 
@@ -96,7 +156,8 @@
   </div>
 </footer>
 
-<script src="/site.js?v=abc3a971" defer></script>
+<script src="/site.js?v=fce5b772" defer></script>
+<script src="/rollbow.js?v=fce5b772" defer></script>
 
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a4e361d4280d4030b78fdc2eeb79762f"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
