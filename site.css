@@ -690,11 +690,13 @@ main:has(> .view.is-active > .ef-sec:last-child) + .foot{margin-top:0}
 .kn-icon{width:clamp(56px,14vw,82px);height:auto;border-radius:20px;flex:none}
 .kn-tag{margin:16px 0 10px;color:var(--kn-crown);font-weight:900;font-size:clamp(1.3rem,4.8vw,1.85rem);line-height:1.2;text-wrap:balance}
 .kn-lead{margin:0 0 24px;max-width:34rem;font-size:1.08rem;line-height:1.55;color:#d9ddf2}
-.kn-soon{margin:16px 0 0;color:#b8bfe2;font-size:.95rem;max-width:34rem}
+.kn-note{margin:16px 0 0;color:#b8bfe2;font-size:.95rem;max-width:34rem}
 .knb{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:16px;border:0;cursor:pointer;
   font:900 1.02rem/1.1 "Nunito",var(--body);text-decoration:none;color:var(--kn-ink);background:#fff;box-shadow:0 3px 0 var(--kn-line);transition:transform .12s}
 .knb:active{transform:translateY(2px)}
 .knb.gold{background:var(--kn-crown);color:var(--kn-ink);box-shadow:0 4px 0 #b67a14}
+.knb.ghost{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+.knb svg{width:18px;height:18px;flex:none}
 .knb.small{min-height:42px;padding:9px 16px;font-size:.95rem;border:2px solid var(--kn-line);box-shadow:none}
 .knb:focus-visible{outline:3px solid var(--kn-crown);outline-offset:3px}
 .kn-stage{justify-self:center;width:min(250px,62vw)}
