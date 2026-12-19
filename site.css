@@ -540,7 +540,7 @@ main:has(> .view.is-active > .ef-sec:last-child) + .foot{margin-top:0}
 .ef-vp:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--ef-ink)}
 /* ===== App pages of Sapiora, Knobel and Rollbow (17.12.2026). Each page wears the look of its app. ===== */
 .sp-sec,.kn-sec,.rb-sec{padding:64px 0}
-.gallery.sp-gal img,.gallery.kn-gal img,.gallery.rb-gal img{border-radius:22px}
+.gallery.sp-gal img,.gallery.kn-gal img,.gallery.rb-gal img,.gallery.oc-gal img{border-radius:22px}
 
 /* ---------- Sapiora: violet like the app, Minerva the owl, Pica the magpie, cream cards ---------- */
 #app-sapiora{--sp-v1:#5b3fd4;--sp-v2:#9a4fd9;--sp-ink:#241b45;--sp-ink2:#5d5479;--sp-paper:#f7f3ec;--sp-card:#fffdf8;--sp-line:#e6dccb;
@@ -892,8 +892,125 @@ main:has(> .view.is-active > .ef-sec:last-child) + .foot{margin-top:0}
   /* small phones: the dice of a hand sit above its name */
   .rb-hands li{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"stack pts" "name pts" "info pts";gap:6px 12px}
 }
+/* ---------- Oui Chef! (19.12.2026): the app's warm kitchen – cream, tomato red, gold, Fredoka; four cooks in their colours ---------- */
+#app-oui-chef{--oc-bg:#FFF6EC;--oc-bg2:#FBEBDA;--oc-ink:#2B2118;--oc-ink2:#5C4A3C;--oc-muted:#8A7563;--oc-line:#EFE0CF;--oc-tomato:#E4572E;--oc-tomato-d:#C4401B;
+  --oc-gold:#F2B33D;--oc-anna:#E4572E;--oc-ben:#3A86FF;--oc-mia:#2A9D8F;--oc-leo:#8E5BD6;background:var(--oc-bg);color:var(--oc-ink);font-family:"Nunito",var(--body)}
+#app-oui-chef h1,#app-oui-chef h2,#app-oui-chef h3{font-family:"Fredoka",var(--display);font-weight:600;letter-spacing:.005em}
+#app-oui-chef a{color:var(--oc-tomato-d)}
+#app-oui-chef .page-head.oc-top{background:var(--oc-bg);padding:14px 0 0;border:0;margin:0}
+.oc-hero{background:radial-gradient(60% 55% at 85% 10%,rgba(242,179,61,.32),transparent 70%),radial-gradient(50% 45% at 0% 100%,rgba(228,87,46,.14),transparent 70%),var(--oc-bg);
+  padding:18px 0 64px;overflow:hidden}
+.oc-hero-in{display:grid;grid-template-columns:minmax(0,1fr);gap:36px;align-items:center}
+.oc-icon{display:block;width:64px;height:64px;border-radius:22%;box-shadow:0 6px 16px rgba(196,64,27,.25);margin-bottom:14px}
+.oc-title{margin:0;font-size:clamp(3.4rem,15vw,5.8rem);line-height:.95;color:var(--oc-tomato);text-shadow:0 4px 0 rgba(196,64,27,.22)}
+.oc-tag{margin:14px 0 10px;font:600 clamp(1.35rem,5vw,1.9rem)/1.15 "Fredoka",var(--display);color:var(--oc-ink);text-wrap:balance}
+.oc-lead{margin:0 0 24px;max-width:34rem;font-size:1.08rem;line-height:1.55;color:var(--oc-ink2)}
+.oc-soon{margin:16px 0 0;color:var(--oc-muted);font-size:.95rem;max-width:34rem}
+.ocb{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 28px;border-radius:999px;border:0;cursor:pointer;
+  font:600 1.12rem/1 "Fredoka",var(--display);text-decoration:none;transition:transform .12s}
+.ocb.go,#app-oui-chef .btn-row a.ocb.go{background:var(--oc-tomato);color:#fff;box-shadow:inset 0 -4px 0 var(--oc-tomato-d),0 8px 18px rgba(228,87,46,.28)}
+.ocb:active{transform:translateY(2px)}
+.ocb:focus-visible{outline:3px solid var(--oc-gold);outline-offset:3px}
+.oc-photo{margin:0;justify-self:center;width:min(440px,88vw);transform:rotate(2deg)}
+.oc-photo img{display:block;width:100%;height:auto;border-radius:30px;border:10px solid #fff;box-shadow:0 18px 40px rgba(43,33,24,.18)}
+.oc-sec{background:var(--oc-bg)}
+.oc-alt{background:var(--oc-bg2)}
+.oc-h{margin:0 0 12px;font-size:clamp(1.8rem,6.4vw,2.5rem);line-height:1.1;color:var(--oc-ink);text-wrap:balance}
+.oc-h-faq{margin-top:40px}
+.oc-sec p{max-width:40rem;line-height:1.55;color:var(--oc-ink2)}
+.oc-sub{margin:0 0 22px}
+/* how it works: a real sequence of four steps */
+.oc-steps{list-style:none;counter-reset:oc;padding:0;margin:20px 0 0;display:grid;gap:12px}
+.oc-steps li{counter-increment:oc;position:relative;background:#fff;border:1px solid var(--oc-line);border-radius:22px;padding:18px 18px 18px 74px;min-height:56px}
+.oc-steps li::before{content:counter(oc);position:absolute;left:18px;top:16px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
+  background:var(--oc-tomato);color:#fff;font:600 1.25rem/1 "Fredoka",var(--display);box-shadow:inset 0 -3px 0 var(--oc-tomato-d)}
+.oc-steps b{display:block;font:600 1.15rem/1.2 "Fredoka",var(--display);margin-bottom:4px}
+.oc-steps span{color:var(--oc-ink2);line-height:1.45}
+/* the demo: who cooks today? */
+.oc-demo{background:#fff;border:1px solid var(--oc-line);border-radius:28px;padding:16px;box-shadow:0 12px 30px rgba(43,33,24,.07)}
+.oc-dishes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.oc-dish{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:6px 6px 10px;border-radius:18px;border:3px solid transparent;background:var(--oc-bg);
+  cursor:pointer;font:600 .95rem/1.15 "Fredoka",var(--display);color:var(--oc-ink);text-align:center;transition:border-color .15s,background .15s}
+.oc-dish img{display:block;width:100%;height:auto;border-radius:12px}
+.oc-dish span{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+.oc-dish[aria-pressed="true"]{border-color:var(--oc-tomato);background:#fff}
+.oc-dish[aria-pressed="true"]::after,.oc-seat[aria-pressed="true"]::after,.oc-seat.is-fixed::after{content:"";position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:50%;
+  background:var(--oc-tomato) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.oc-crew{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+.oc-seat{--c:var(--oc-anna);position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px 10px;border-radius:18px;border:2px dashed var(--oc-line);
+  background:var(--oc-bg);cursor:pointer;color:var(--oc-ink);font:inherit;text-align:center;transition:border-color .15s,background .15s}
+.oc-seat[data-cook="ben"]{--c:var(--oc-ben)}.oc-seat[data-cook="mia"]{--c:var(--oc-mia)}.oc-seat[data-cook="leo"]{--c:var(--oc-leo)}
+.oc-seat img{width:clamp(44px,13vw,64px);height:auto;aspect-ratio:1;border-radius:50%;border:3px solid var(--oc-line);filter:grayscale(1);opacity:.55;transition:filter .2s,opacity .2s}
+.oc-seat b{font:600 1.02rem/1.1 "Fredoka",var(--display);margin-top:4px}
+.oc-seat small{font-size:.78rem;line-height:1.2;color:var(--oc-muted)}
+.oc-seat[aria-pressed="true"],.oc-seat.is-fixed{border:2px solid var(--c);background:#fff}
+.oc-seat[aria-pressed="true"] img,.oc-seat.is-fixed img{filter:none;opacity:1;border-color:var(--c)}
+.oc-seat[aria-pressed="true"]::after,.oc-seat.is-fixed::after{top:6px;right:6px;width:20px;height:20px;background-color:var(--c);background-size:13px}
+.oc-seat.is-fixed{cursor:default}
+.oc-dish:focus-visible,.oc-seat:focus-visible,.oc-more:focus-visible{outline:3px solid var(--oc-gold);outline-offset:2px}
+.oc-kidsnote{margin:12px 2px 0!important;font-size:.92rem;color:var(--oc-muted)!important}
+.oc-plan{margin-top:18px;border-top:2px dashed var(--oc-line);padding-top:16px}
+.oc-plan-head{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;color:var(--oc-ink2);font-size:.95rem}
+.oc-total{font:600 clamp(1.7rem,7vw,2.2rem)/1.15 "Fredoka",var(--display);color:var(--oc-ink)}
+.oc-gantt{margin:16px 0 4px}
+.oc-lane{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;align-items:center;margin-bottom:6px}
+.oc-lane>img,.oc-lane>.oc-pot{width:34px;height:34px;border-radius:50%;border:2px solid var(--c,var(--oc-line))}
+.oc-lane>.oc-pot{display:grid;place-items:center;background:var(--oc-bg2);font-size:1rem;border-color:var(--oc-line)}
+.oc-track{position:relative;height:30px;border-radius:10px;background:var(--oc-bg)}
+.oc-bar{position:absolute;top:4px;height:22px;min-width:3px;border-radius:6px;background:var(--c);box-shadow:inset 0 -2px 0 rgba(0,0,0,.14);transform-origin:left center;
+  animation:oc-grow .5s cubic-bezier(.2,.8,.3,1) both}
+.oc-bar+.oc-bar{border-left:2px solid #fff}
+.oc-track.timers{height:auto;min-height:30px}
+.oc-bar.timer{height:9px;background:repeating-linear-gradient(135deg,#C9B49E 0 6px,#DCCAB6 6px 12px);box-shadow:none;border:0}
+.oc-axis{position:relative;height:18px;margin-left:42px;font-size:.75rem;color:var(--oc-muted)}
+.oc-axis span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.oc-axis span:first-child{transform:none}
+.oc-axis .end{transform:translateX(-100%);color:var(--oc-tomato-d);font-weight:800}
+@keyframes oc-grow{from{transform:scaleX(0);opacity:.2}to{transform:scaleX(1);opacity:1}}
+.oc-cards{display:grid;gap:10px;margin-top:14px}
+.oc-card{--c:var(--oc-anna);background:var(--oc-bg);border-radius:18px;border-left:6px solid var(--c);padding:12px 14px}
+.oc-card[data-cook="ben"]{--c:var(--oc-ben)}.oc-card[data-cook="mia"]{--c:var(--oc-mia)}.oc-card[data-cook="leo"]{--c:var(--oc-leo)}
+.oc-card-head{display:grid;grid-template-columns:40px minmax(0,1fr);grid-template-areas:"i n" "i m";column-gap:10px;align-items:center}
+.oc-card-head img{grid-area:i;width:40px;height:40px;border-radius:50%;border:2px solid var(--c)}
+.oc-card-head b{grid-area:n;font:600 1.08rem/1.15 "Fredoka",var(--display)}
+.oc-card-head span{grid-area:m;font-size:.85rem;color:var(--oc-muted)}
+.oc-card ol{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.oc-card li{display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:6px;line-height:1.35;font-size:.95rem;color:var(--oc-ink)}
+.oc-card li .t{font-weight:800;color:var(--c);font-variant-numeric:tabular-nums}
+.oc-card li[hidden]{display:none}
+.oc-more{margin-top:8px;padding:6px 12px;border-radius:999px;border:2px solid var(--c);background:#fff;color:var(--oc-ink);font:700 .85rem/1.2 var(--body);cursor:pointer}
+/* children, good to know, like a game */
+.oc-two{display:grid;gap:34px}
+.oc-kinds{list-style:none;padding:0;margin:16px 0;display:grid;gap:10px}
+.oc-kinds li{display:grid;grid-template-columns:56px minmax(0,1fr);grid-template-areas:"i b" "i s";column-gap:14px;align-items:center;background:#fff;border:1px solid var(--oc-line);border-radius:18px;padding:12px 14px}
+.oc-kinds img{grid-area:i;width:56px;height:56px;border-radius:50%}
+.oc-kinds b{grid-area:b;font:600 1.08rem/1.2 "Fredoka",var(--display)}
+.oc-kinds span{grid-area:s;color:var(--oc-ink2);line-height:1.4;font-size:.95rem}
+.oc-ticks{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.oc-ticks li{position:relative;padding-left:30px;line-height:1.45;color:var(--oc-ink2)}
+.oc-ticks li::before{content:"";position:absolute;left:0;top:.15em;width:20px;height:20px;border-radius:50%;
+  background:var(--oc-tomato) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.oc-faq details{border-radius:16px;margin:0 0 10px;padding:0 18px;background:#fff;border:1px solid var(--oc-line)}
+.oc-faq summary{cursor:pointer;font-weight:800;padding:16px 0;list-style-position:outside}
+.oc-faq details p{margin:0 0 16px;line-height:1.55}
+.oc-links a{margin-right:18px}
+@media (min-width:700px){
+  .oc-steps{grid-template-columns:1fr 1fr}
+  .oc-cards{grid-template-columns:1fr 1fr}
+  .oc-demo{padding:22px}
+}
+@media (min-width:900px){
+  .oc-hero-in{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px}
+  .oc-steps{grid-template-columns:repeat(4,1fr)}
+  .oc-steps li{padding:70px 18px 20px}
+  .oc-steps li::before{top:18px}
+  .oc-two{grid-template-columns:1fr 1fr;gap:56px}
+  .oc-play .wrap{max-width:980px}
+  .oc-dishes,.oc-crew,.oc-kidsnote{max-width:680px;margin-left:auto!important;margin-right:auto!important}
+}
 @media (prefers-reduced-motion:reduce){
-  .sp-card,.sp-opt,.spb,.knb,.rbb,.rb-cup,.rb-hand button{transition:none}
+  .sp-card,.sp-opt,.spb,.knb,.rbb,.rb-cup,.rb-hand button,.ocb,.oc-dish,.oc-seat,.oc-seat img{transition:none}
+  .oc-bar{animation:none}
   .rb-pop{animation-duration:2.4s}
   .rb-hand .rolling .rb-die,.rb-cup.flash{animation:none}
 }
