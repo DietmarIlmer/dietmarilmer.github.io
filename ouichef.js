@@ -1,8 +1,8 @@
-/* Oui Chef! on the website (since 19.12.2026): "Who is cooking today?"
+/* Cookestra (formerly Oui Chef!) on the website (since 19.12.2026): "Who is cooking today?"
    Pick a dish and who cooks along; the page shows the plan the app makes for exactly this crew: who does what and when,
    the stove and oven, and when everything is ready. The plans were made beforehand with the app's own planner
    (tools/oc_plans.ts) for three dishes and every crew with Anna, and sit in data-oc-demo as numbers.
-   Loaded only on pages with the Oui Chef! part (data-oc). All texts come from the page, so every language works. */
+   Loaded only on pages with the Cookestra part (data-oc). All texts come from the page, so every language works. */
 (function () {
   'use strict';
   var root = document.querySelector('[data-oc-demo]');
