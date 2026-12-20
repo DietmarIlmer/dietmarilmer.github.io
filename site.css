@@ -892,12 +892,12 @@ main:has(> .view.is-active > .ef-sec:last-child) + .foot{margin-top:0}
   /* small phones: the dice of a hand sit above its name */
   .rb-hands li{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"stack pts" "name pts" "info pts";gap:6px 12px}
 }
-/* ---------- Oui Chef! (19.12.2026): the app's warm kitchen – cream, tomato red, gold, Fredoka; four cooks in their colours ---------- */
-#app-oui-chef{--oc-bg:#FFF6EC;--oc-bg2:#FBEBDA;--oc-ink:#2B2118;--oc-ink2:#5C4A3C;--oc-muted:#8A7563;--oc-line:#EFE0CF;--oc-tomato:#E4572E;--oc-tomato-d:#C4401B;
+/* ---------- Cookestra (früher Oui Chef!, 19.12.2026): the app's warm kitchen – cream, tomato red, gold, Fredoka; four cooks in their colours ---------- */
+#app-cookestra{--oc-bg:#FFF6EC;--oc-bg2:#FBEBDA;--oc-ink:#2B2118;--oc-ink2:#5C4A3C;--oc-muted:#8A7563;--oc-line:#EFE0CF;--oc-tomato:#E4572E;--oc-tomato-d:#C4401B;
   --oc-gold:#F2B33D;--oc-anna:#E4572E;--oc-ben:#3A86FF;--oc-mia:#2A9D8F;--oc-leo:#8E5BD6;background:var(--oc-bg);color:var(--oc-ink);font-family:"Nunito",var(--body)}
-#app-oui-chef h1,#app-oui-chef h2,#app-oui-chef h3{font-family:"Fredoka",var(--display);font-weight:600;letter-spacing:.005em}
-#app-oui-chef a{color:var(--oc-tomato-d)}
-#app-oui-chef .page-head.oc-top{background:var(--oc-bg);padding:14px 0 0;border:0;margin:0}
+#app-cookestra h1,#app-cookestra h2,#app-cookestra h3{font-family:"Fredoka",var(--display);font-weight:600;letter-spacing:.005em}
+#app-cookestra a{color:var(--oc-tomato-d)}
+#app-cookestra .page-head.oc-top{background:var(--oc-bg);padding:14px 0 0;border:0;margin:0}
 .oc-hero{background:radial-gradient(60% 55% at 85% 10%,rgba(242,179,61,.32),transparent 70%),radial-gradient(50% 45% at 0% 100%,rgba(228,87,46,.14),transparent 70%),var(--oc-bg);
   padding:18px 0 64px;overflow:hidden}
 .oc-hero-in{display:grid;grid-template-columns:minmax(0,1fr);gap:36px;align-items:center}
@@ -908,7 +908,7 @@ main:has(> .view.is-active > .ef-sec:last-child) + .foot{margin-top:0}
 .oc-soon{margin:16px 0 0;color:var(--oc-muted);font-size:.95rem;max-width:34rem}
 .ocb{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 28px;border-radius:999px;border:0;cursor:pointer;
   font:600 1.12rem/1 "Fredoka",var(--display);text-decoration:none;transition:transform .12s}
-.ocb.go,#app-oui-chef .btn-row a.ocb.go{background:var(--oc-tomato);color:#fff;box-shadow:inset 0 -4px 0 var(--oc-tomato-d),0 8px 18px rgba(228,87,46,.28)}
+.ocb.go,#app-cookestra .btn-row a.ocb.go{background:var(--oc-tomato);color:#fff;box-shadow:inset 0 -4px 0 var(--oc-tomato-d),0 8px 18px rgba(228,87,46,.28)}
 .ocb:active{transform:translateY(2px)}
 .ocb:focus-visible{outline:3px solid var(--oc-gold);outline-offset:3px}
 .oc-photo{margin:0;justify-self:center;width:min(440px,88vw);transform:rotate(2deg)}
