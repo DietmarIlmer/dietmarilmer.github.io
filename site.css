@@ -124,8 +124,6 @@ html.js .view.is-active{display:block}
 .cv-b4{background-image:url(/img/cv_band4.webp)}
 .cv-b5{background-image:url(/img/cv_band5.webp)}
 .cv-b6{background-image:url(/img/cv_band6.webp)}
-.cv-b7{background-image:url(/img/cv_band7.webp)}
-.cv-b8{background-image:url(/img/cv_band8.webp)}
 .cv-ul{background-image:url(/img/cv_unserlied.webp)}
 .cv-in{background-image:url(/img/cv_inspirion.webp)}
 .bookcase{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 12px;align-items:end;padding:0 10px;text-decoration:none}
@@ -538,9 +536,18 @@ main:has(> .view.is-active > .ef-sec:last-child) + .foot{margin-top:0}
 .ef-vp .i-pl,.ef-vp.paused .i-pa{display:none}
 .ef-vp.paused .i-pl{display:block}
 .ef-vp:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--ef-ink)}
+/* 22.12.2026: Bilder aus dem Spiel, Titelbild in kleinerem Format, Zitat bei „Unser Lied“, sechs statt acht Pims-Bücher im Regal */
+.ef-stage picture{display:contents}
+.gallery.ef-gal{margin-top:22px}
+.gallery.ef-gal img{border-radius:20px;box-shadow:0 10px 24px rgba(75,52,35,.16)}
+.zitat{font-size:1.16rem;line-height:1.45;font-weight:700;font-style:italic}
+.home-novel .zitat{margin-top:14px}
+.bookcase{grid-template-columns:repeat(3,minmax(0,1fr))}
 /* ===== App pages of Sapiora, Knobel and Rollbow (17.12.2026). Each page wears the look of its app. ===== */
 .sp-sec,.kn-sec,.rb-sec{padding:64px 0}
 .gallery.sp-gal img,.gallery.kn-gal img,.gallery.rb-gal img,.gallery.oc-gal img{border-radius:22px}
+/* two columns on a phone: with an odd number of pictures the last one stands in the middle of its row */
+@media (max-width:517px){.gallery>img:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 7px)}}
 
 /* ---------- Sapiora: violet like the app, Minerva the owl, Pica the magpie, cream cards ---------- */
 #app-sapiora{--sp-v1:#5b3fd4;--sp-v2:#9a4fd9;--sp-ink:#241b45;--sp-ink2:#5d5479;--sp-paper:#f7f3ec;--sp-card:#fffdf8;--sp-line:#e6dccb;
