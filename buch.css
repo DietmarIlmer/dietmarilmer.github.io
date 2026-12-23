@@ -253,3 +253,97 @@
 @media (max-width:599px){.bp-passt{display:table;margin:6px 0 2px}}
 @media (min-width:760px){.bp-baende{grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 34px}}
 @media (prefers-reduced-motion:reduce){.bp-code *{animation:none!important}}
+
+/* ---------- „Weißt du noch?“: the coffee table of the covers, petrol and wine red, a word search to solve ---------- */
+@font-face{font-family:"Noch";src:url(/fonts/noch.woff2) format("woff2");font-weight:700;font-style:italic;font-display:swap}
+@font-face{font-family:"Gitter";src:url(/fonts/noch-gitter.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
+#buch-wdn{--serif:"Noch",Georgia,"Times New Roman",serif;--petrol:#1F6670;--wein:#7B2D3B;--papier:#FBF3E3;--dunkel:#17343A;font-size:1.16rem;line-height:1.55}
+#buch-wdn :is(h1,h2){font-family:var(--serif);font-weight:700;font-style:italic;letter-spacing:0}
+#buch-wdn h1{font-size:clamp(3.1rem,15.4vw,6rem);line-height:1;color:var(--petrol)}
+#buch-wdn h2{font-size:clamp(1.95rem,8vw,3rem);line-height:1.1}
+#buch-wdn .btn{min-height:54px;padding-inline:26px;font-size:1.12rem;border:0;cursor:pointer;font-family:inherit}
+#buch-wdn .wn-eins{background:var(--petrol)}
+#buch-wdn .wn-eins:hover{background:#174C54}
+#buch-wdn .wn-zwei{background:var(--wein)}
+#buch-wdn .wn-zwei:hover{background:#5C1F2C}
+.view>:is(section.wn-hero,section.wn-baende){background:radial-gradient(#EFE2C9 1.5px,transparent 1.9px) 0 0/22px 22px,var(--papier);color:var(--dunkel)}
+.view>section.wn-hero{padding-block:clamp(10px,2vw,20px) clamp(40px,6vw,72px)}
+.wn-hero .back a{display:inline-flex;align-items:center;min-height:44px;color:inherit}
+.wn-sub{margin:16px 0 26px;font-size:clamp(1.25rem,5.2vw,1.6rem);line-height:1.42;max-width:21em;text-wrap:pretty}
+.wn-in{display:grid;gap:36px;margin-top:8px}
+.wn-cover{display:flex;justify-content:center;padding-block:6px}
+.wn-cover picture{width:min(46vw,300px);flex:none}
+.wn-cover img{display:block;width:100%;height:auto;border-radius:3px 7px 7px 3px;box-shadow:0 0 0 1px rgba(23,52,58,.08),0 18px 36px rgba(60,40,20,.28)}
+.wn-cover picture:first-child{transform:rotate(-3.5deg);z-index:1;margin-right:-1.4vw}
+.wn-cover picture:last-child{transform:translateY(16px) rotate(3.5deg)}
+@media (min-width:860px){.wn-in{grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center}.wn-cover picture{width:clamp(220px,24vw,300px)}.wn-cover picture:first-child{margin-right:-16px}}
+/* the puzzle */
+.view>section.wn-probe{background:var(--petrol);color:#fff}
+.wn-spiel{display:grid;gap:26px}
+.wn-kopf p{margin-top:12px;max-width:27em}
+.wn-blatt{position:relative;justify-self:center;width:100%;max-width:480px;padding:16px 12px 84px;border-radius:14px;background:#fff;color:var(--dunkel);box-shadow:0 22px 44px rgba(5,25,30,.4)}
+.wn-thema{margin:0 0 10px;text-align:center;font:600 1.4rem/1.2 "Gitter",var(--body);letter-spacing:0}
+.wn-gitter{position:relative;display:grid;grid-template-columns:repeat(7,1fr);border-radius:8px;box-shadow:0 0 0 2px var(--dunkel);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.wn-gitter svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.wn-gitter button{position:relative;z-index:1;display:grid;place-items:center;aspect-ratio:1;padding:0;border:0;background:none;color:inherit;font:600 clamp(1.5rem,7.1vw,2.1rem)/1 "Gitter",var(--body);cursor:pointer;box-shadow:inset 0 0 0 .5px #D9CDB6;-webkit-tap-highlight-color:transparent}
+.wn-gitter button:focus-visible{outline:3px solid #1F6670;outline-offset:-4px;border-radius:9px}
+.wn-gitter .is-anfang{border-radius:50%;background:#F7CBA8;box-shadow:inset 0 0 0 3px #D7532C}
+.wn-gitter .is-rest{color:#B63F1B;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.wn-wort{fill:#F6C49C;fill-opacity:.62;stroke:#D7532C;stroke-width:.6}
+.wn-wort.gezeigt{fill:#CFE2E4;stroke:#1F6670;stroke-dasharray:1.6 1.1}
+.wn-zug{fill:#F6C49C;fill-opacity:.35;stroke:#D7532C;stroke-width:.5;stroke-dasharray:1.4 1}
+.wn-tasse,.wn-brille{position:absolute;pointer-events:none}
+.wn-tasse{left:-6px;bottom:-26px;width:112px}
+.wn-brille{right:6px;bottom:-14px;width:142px}
+.wn-dampf path{animation:wn-dampf 4.5s ease-in-out infinite}
+.wn-dampf path:nth-child(2){animation-delay:-1.5s}
+.wn-dampf path:nth-child(3){animation-delay:-3s}
+@keyframes wn-dampf{0%,100%{opacity:.25;transform:translateY(4px)}50%{opacity:1;transform:translateY(-4px)}}
+.wn-suche{padding-top:14px}
+.wn-woerter{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin:0;padding:0;list-style:none;font:600 1.24rem/1.3 "Gitter",var(--body);letter-spacing:.02em}
+.wn-woerter li{display:flex;align-items:center;gap:11px}
+.wn-woerter li::before,.wn-haken li::before{content:"";flex:none;width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 2.5px currentColor}
+.wn-woerter .is-da::before,.wn-haken li::before{background:#D7532C url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.500 12.500l3.800 3.800 7.200-8' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100%;box-shadow:none}
+.wn-satz{display:grid;gap:8px;margin-top:24px;font:600 1.4rem/1 "Gitter",var(--body)}
+.wn-satz>span{display:flex;gap:14px}
+.wn-satz span span{display:inline-flex;gap:3px;align-items:flex-end}
+.wn-satz i{display:grid;place-items:center;width:clamp(23px,7.1vw,34px);height:clamp(31px,9.2vw,42px);border-radius:5px;background:#fff;color:#B63F1B;font-style:normal}
+.wn-satz .voll{animation:wn-da .3s ease-out}
+@keyframes wn-da{0%{transform:scale(.3)}70%{transform:scale(1.16)}}
+.wn-meldung{min-height:1.55em;margin-top:18px;font-weight:700}
+.wn-tasten{min-height:54px;margin-top:8px}
+.wn-hilfe{min-height:48px;padding:0;border:0;background:none;color:inherit;font:inherit;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;cursor:pointer}
+#buch-wdn .wn-neu{background:#fff;color:var(--dunkel)}
+#buch-wdn .wn-neu:hover{background:#F8E3C9}
+:is(.wn-hilfe,.wn-neu)[hidden]{display:none!important}
+:is(.wn-hilfe,.wn-neu):focus-visible{outline:3px solid #F6C49C;outline-offset:4px}
+@media (min-width:900px){.wn-spiel{grid-template-columns:minmax(0,1fr) 480px;grid-template-rows:auto 1fr;gap:26px 72px}.wn-blatt{grid-area:1/2/3/3}.wn-suche{padding-top:0}.wn-blatt{padding-bottom:104px}.wn-tasse{left:-58px;width:150px}.wn-brille{right:-26px;width:190px}}
+/* the two volumes */
+.wn-baende .wrap{display:grid;gap:clamp(56px,8vw,96px)}
+.wn-band{display:grid;gap:30px}
+.wn-band h2{color:var(--farbe)}
+.wn-band.eins{--farbe:var(--petrol)}
+.wn-band.zwei{--farbe:var(--wein)}
+.wn-nr{display:inline-block;margin-bottom:8px;padding:4px 14px;border-radius:999px;background:var(--farbe);color:#fff;font:600 1.05rem/1.4 "Gitter",var(--body)}
+.wn-band h2+p{margin-top:14px;max-width:32em}
+.wn-haken{display:grid;gap:10px;margin:18px 0 0;padding:0;list-style:none;font-weight:600}
+.wn-haken li{display:flex;gap:12px;line-height:1.35}
+.wn-band.zwei .wn-haken li::before{background-color:#C06C0C}
+.wn-mass{margin:18px 0 20px}
+.wn-faecher{display:grid;place-items:center;padding:12px 0 20px}
+.wn-faecher img{grid-area:1/1;width:min(48vw,270px);height:auto;border-radius:4px;background:#fff;box-shadow:0 0 0 1px rgba(23,52,58,.14),0 14px 28px rgba(60,40,20,.22)}
+.wn-faecher img:nth-child(1){transform:translate(40%,5%) rotate(8deg)}
+.wn-faecher img:nth-child(2){transform:translate(-40%,4%) rotate(-7deg)}
+.wn-faecher img:nth-child(3){position:relative;z-index:1}
+@media (min-width:860px){.wn-band{grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);gap:64px;align-items:center}.wn-band.zwei .wn-faecher{order:2}}
+/* the sample sheets */
+.view>section.wn-druck{background:var(--wein);color:#fff}
+.wn-druck h2+p{margin:14px 0 24px;max-width:34em}
+#buch-wdn .wn-druck .btn{background:#fff;color:var(--wein)}
+#buch-wdn .wn-druck .btn:hover{background:#FBE9D2}
+.wn-proben{display:none}
+@media (min-width:860px){.wn-zwei-spalten{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:64px;align-items:center}.wn-proben{display:grid;place-items:center}.wn-proben img{grid-area:1/1;width:230px;height:auto;border-radius:3px;box-shadow:0 18px 36px rgba(40,8,16,.5)}.wn-proben img:first-child{transform:translate(27%,3%) rotate(7deg)}.wn-proben img:last-child{transform:translate(-22%,0) rotate(-4deg)}}
+#buch-wdn .br-karten{font-size:1rem}
+#buch-wdn .br-karten b{font-style:italic}
+@media (min-width:1000px){.br-karten:has(>:nth-child(3)){grid-template-columns:repeat(3,1fr)}}
+@media (prefers-reduced-motion:reduce){.wn-dampf path,.wn-satz .voll{animation:none}}
