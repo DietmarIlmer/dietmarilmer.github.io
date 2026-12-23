@@ -547,6 +547,14 @@ main:has(> .view.is-active > .ef-sec:last-child) + .foot{margin-top:0}
 :is(.feature,.novel-card) .buy{margin-top:18px;font-weight:700}
 :is(.feature,.novel-card) .buy a{display:inline-flex;align-items:center;min-height:44px}
 .season-band .season-gratis{margin-top:26px;font-weight:600}
+/* „Weißt du noch?“, two volumes in large print (23.12.2026) */
+.cv-w1{background-image:url(/img/cv_wdn1.webp)}
+.cv-w2{background-image:url(/img/cv_wdn2.webp)}
+.wdn-paar{display:flex;text-decoration:none;padding:4px 0 14px}
+.home-wdn .cv{width:min(39vw,170px)}
+.wdn-paar .cv:first-child{position:relative;z-index:1;transform:rotate(-2.5deg)}
+.wdn-paar .cv:last-child{margin-left:-10px;transform:translateY(10px) rotate(2.5deg)}
+@media (min-width:700px){.home-wdn .feature{grid-template-columns:330px minmax(0,1fr);align-items:center}}
 /* ===== App pages of Sapiora, Knobel and Rollbow (17.12.2026). Each page wears the look of its app. ===== */
 .sp-sec,.kn-sec,.rb-sec{padding:64px 0}
 .gallery.sp-gal img,.gallery.kn-gal img,.gallery.rb-gal img,.gallery.oc-gal img{border-radius:22px}
