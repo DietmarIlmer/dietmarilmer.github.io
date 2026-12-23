@@ -1,4 +1,5 @@
 User-agent: *
+Disallow: /Beast-Elements/
 Allow: /
 
 Sitemap: https://birdshipproductions.com/sitemap.xml
