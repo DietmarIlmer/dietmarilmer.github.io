@@ -1,6 +1,8 @@
 /* Knobel on the website (since 17.12.2026): the three puzzles of the app to try, three of each, made with the app's generators.
    Crowns: tap = ×, tap again = crown, drag = × on many cells. Sun & Moon: tap cycles sun, moon, empty.
    Path: draw a line from 1 through every cell; drag back or Backspace to undo. Arrow keys work everywhere.
+   Since 23.12.2026 also the puzzle of the day (data-kn-heute, page /raetsel/): one of the app's three daily puzzles, made by the
+   app's own generator (knobel-engine.js) on the visitor's device. The state stays in this browser tab (sessionStorage).
    Loaded only on pages with the Knobel part (data-kn). All texts come from the page, so every language works. */
 (function () {
   'use strict';
@@ -38,6 +40,7 @@
         me.n = n;
         me.done = false;
         me.t0 = 0;
+        me.time = 0;
         b.innerHTML = '';
         b.className = 'kn-board kn-' + kind;
         b.style.setProperty('--n', n);
@@ -57,8 +60,10 @@
       me.say = function (progress, solved) {
         me.status.classList.toggle('win', !!solved);
         me.board.classList.toggle('solved', !!solved);
-        if (solved && !me.done) { me.done = true; me.time = Date.now() - (me.t0 || Date.now()); }
+        var fresh = solved && !me.done;
+        if (fresh) { me.done = true; if (!me.time) me.time = Date.now() - (me.t0 || Date.now()); }
         me.status.textContent = solved ? (W['in'] || W.solved) + ' ' + clock(me.time) : progress;
+        if (me.change) me.change(fresh);
       };
       me.label = function (i, what) {
         var r = Math.floor(i / me.n) + 1, c = i % me.n + 1;
@@ -160,6 +165,8 @@
       me.roam();
       me.load = load;
       me.clear = function () { load(); };
+      me.get = function () { return st.slice(); };
+      me.put = function (a) { st = a.slice(); paint(); };
       return me;
     }
 
@@ -246,12 +253,14 @@
       me.roam();
       me.load = load;
       me.clear = function () { load(); };
+      me.get = function () { return st.slice(); };
+      me.put = function (a) { st = a.slice(); paint(); };
       return me;
     }
 
     // ---------- Path: one line from 1 through every cell, the numbers in order, ending on the highest ----------
     function path(panel) {
-      var me = base(panel, 'path'), P, num, max, line, poly, way = [], at = [], drag = null;
+      var me = base(panel, 'path'), P, num, max, line, poly, wall = {}, way = [], at = [], drag = null;
       function load() {
         P = me.list[me.idx];
         var n = P.n;
@@ -270,6 +279,18 @@
         poly = document.createElementNS(SVGNS, 'polyline');
         poly.setAttribute('stroke-width', '0.34');
         line.appendChild(poly);
+        // thick walls between two cells (medium and hard puzzles): the line cannot cross them
+        wall = {};
+        (P.walls || []).forEach(function (w) {
+          var a = Math.min(w[0], w[1]), b = Math.max(w[0], w[1]), r = Math.floor(a / n), c = a % n, l = document.createElementNS(SVGNS, 'line');
+          wall[a + '-' + b] = true;
+          l.setAttribute('class', 'kn-wall');
+          l.setAttribute('x1', b === a + 1 ? c + 1 : c);
+          l.setAttribute('y1', b === a + 1 ? r : r + 1);
+          l.setAttribute('x2', c + 1);
+          l.setAttribute('y2', r + 1);
+          line.appendChild(l);
+        });
         me.board.appendChild(line);
         me.board.tabIndex = 0;
         me.board.setAttribute('aria-label', (W.board || '') + ': ' + (W.path || '') + '. ' + (W.pathhelp || ''));
@@ -279,6 +300,7 @@
       function last() { var m = 0; way.forEach(function (i) { if (num[i]) m = Math.max(m, num[i]); }); return m; }
       function near(a, b) {
         var n = P.n;
+        if (wall[Math.min(a, b) + '-' + Math.max(a, b)]) return false;
         return (Math.abs(a - b) === 1 && Math.floor(a / n) === Math.floor(b / n)) || Math.abs(a - b) === n;
       }
       function canGo(i) {
@@ -365,6 +387,8 @@
       });
       me.load = load;
       me.clear = function () { load(); };
+      me.get = function () { return way.slice(); };
+      me.put = function (a) { way = a.slice(); paint(); };
       return me;
     }
 
@@ -404,5 +428,116 @@
     }, game);
     var first = tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0] || tabs[0];
     if (first) select(first.getAttribute('data-k'));
+    if (game.hasAttribute('data-kn-heute')) today(game);
+
+    // ---------- the puzzle of the day ----------
+    function today(game) {
+      var root = game.closest('.view') || document, now = new Date(), lang = document.documentElement.lang;
+      function at(n) { return root.querySelector('[data-kh="' + n + '"]'); }
+      function put(n, t) { var e = at(n); if (e) e.textContent = t; }
+      function two(n) { return ('0' + n).slice(-2); }
+      function keyOf(d) { return d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate()); }
+      var key = keyOf(now), SHOP = 'kn-heute', KINDS = ['crowns', 'sunmoon', 'path'], GLYPH = { crowns: '\uD83D\uDC51', sunmoon: '\u2600\uFE0F', path: '\u3030\uFE0F' };
+      // solved faster than this (seconds) brings the third star, as in the app
+      var PAR = { crowns: { easy: 90, medium: 150, hard: 240 }, sunmoon: { easy: 90, medium: 150, hard: 240 }, path: { easy: 60, medium: 120, hard: 200 } };
+      try { put('date', now.toLocaleDateString(lang, { weekday: 'long', day: 'numeric', month: 'long' })); } catch (e) { /* the date stays empty */ }
+
+      function make(done) {
+        var src = game.getAttribute('data-engine'), over = false, wait, w;
+        function ok(d) { if (over) return; over = true; clearTimeout(wait); done(d); }
+        function here() { // no worker: run the generator in the page
+          if (over) return;
+          var s = document.createElement('script');
+          s.src = src;
+          s.onload = function () { setTimeout(function () { try { ok(window.KnobelDaily.make(key)); } catch (e) { fail(); } }, 30); };
+          s.onerror = fail;
+          document.head.appendChild(s);
+        }
+        function fail() { if (over) return; over = true; game.classList.remove('is-wait'); game.classList.add('is-off'); }
+        try {
+          w = new Worker(src);
+          w.onmessage = function (e) { w.terminate(); if (e.data.ok) ok(e.data.ok); else here(); };
+          w.onerror = function () { w.terminate(); here(); };
+          w.postMessage(key);
+          wait = setTimeout(function () { w.terminate(); here(); }, 15000);
+        } catch (e) { here(); }
+      }
+
+      make(function (d) {
+        var k = d.kind, g, el, next = KINDS[(KINDS.indexOf(k) + 1) % 3], ready = false, quiet = true, hid = 0;
+        panels[k].setAttribute('data-p', JSON.stringify([d.puzzle]));
+        put('nr', d.day);
+        put('kind', W['k-' + k]);
+        put('diff', W[d.diff]);
+        put('goal', W['g-' + k]);
+        root.setAttribute('data-kind', k);
+        select(k);
+        g = made[k];
+        game.classList.remove('is-wait');
+
+        function keep() {
+          try { sessionStorage.setItem(SHOP, JSON.stringify({ k: key, s: g.get(), t: g.done ? g.time : g.t0 ? Date.now() - g.t0 : 0, d: g.done })); } catch (e) { /* private mode */ }
+        }
+        function stars() { return g.time < PAR[k][d.diff] * 1000 ? 3 : 2; }
+        function finish() {
+          var r = at('result');
+          put('time', clock(g.time));
+          el = at('stars');
+          if (el) { el.setAttribute('data-n', stars()); el.setAttribute('aria-label', fmt(W.stars, { n: stars() })); }
+          var rest = KINDS.filter(function (x) { return x !== k; });
+          put('rest', fmt(W.rest, { a: W['k-' + rest[0]], b: W['k-' + rest[1]] }));
+          r.hidden = false;
+          game.classList.add('is-won');
+          tick();
+          if (!quiet && r.scrollIntoView && r.getBoundingClientRect().bottom > innerHeight) {
+            r.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+          }
+        }
+        // time until the next puzzle; on a new day the page fetches it by itself, unless someone is still solving
+        function tick() {
+          var n = new Date(), m = Math.max(1, Math.ceil((new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1) - n) / 60000));
+          if (keyOf(n) !== key && (g.done || !g.t0)) { location.reload(); return; }
+          put('next', fmt(m < 60 ? W.next0 : W.next, { kind: W['k-' + next], h: Math.floor(m / 60), m: m % 60 }));
+        }
+        g.change = function (won) {
+          if (!ready) return;
+          keep();
+          if (won) finish();
+        };
+        // a reload keeps what was already on the board
+        try {
+          var old = JSON.parse(sessionStorage.getItem(SHOP) || 'null');
+          if (old && old.k === key && old.s && old.s.length) {
+            if (old.t) g.t0 = Date.now() - old.t;
+            if (old.d) g.time = old.t;
+            ready = true;
+            g.put(old.s);
+          }
+        } catch (e) { /* start afresh */ }
+        ready = true;
+        quiet = false;
+        tick();
+        setInterval(tick, 30000);
+        // the clock stands still while the tab is hidden
+        document.addEventListener('visibilitychange', function () {
+          if (document.hidden) hid = Date.now();
+          else { if (hid && g.t0 && !g.done) g.t0 += Date.now() - hid; hid = 0; tick(); }
+        });
+        // "Clear" empties the board, the clock runs on
+        var wipe = g.clear;
+        g.clear = function () { if (g.done) return; var t = g.t0; wipe(); g.t0 = t; keep(); };
+        el = at('share');
+        if (el) el.addEventListener('click', function () {
+          var text = 'Knobel #' + d.day + '\n' + GLYPH[k] + ' ' + W['k-' + k] + ': ' + clock(g.time) + ' ' + '\u2B50\u2B50\u2B50'.slice(0, stars()) + '\n' + location.origin + location.pathname;
+          function said(t) { put('said', t); }
+          function copy() {
+            if (!navigator.clipboard) { said(W.sharefail); return; }
+            navigator.clipboard.writeText(text).then(function () { said(W.copied); }, function () { said(W.sharefail); });
+          }
+          if (navigator.share && matchMedia('(pointer: coarse)').matches) navigator.share({ text: text }).catch(function (e) { if (!e || e.name !== 'AbortError') copy(); });
+          else copy();
+        });
+      });
+    }
   });
 })();
