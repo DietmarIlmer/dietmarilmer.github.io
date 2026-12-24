@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "at.birdship.bildsprichwort",
+      "sha256_cert_fingerprints": [
+        "D2:3E:EB:A7:97:E2:0A:A7:C4:9B:33:3B:C5:42:63:F3:F0:B4:48:67:50:15:02:9C:80:7A:2E:FA:A4:34:3E:5A"
+      ]
+    }
+  }
+]
