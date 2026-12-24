@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bildsprichwort-Duell</title>
+<meta property="og:title" content="Du wurdest zum Duell herausgefordert!">
+<meta property="og:description" content="Acht Bilder, acht Redewendungen. Wer errät sie schneller?">
+<meta property="og:image" content="https://birdshipproductions.com/bildsprichwort/duell/vorschau.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
+<style>main{max-width:440px;text-align:center;padding-top:0;margin-top:92px;padding-bottom:18px}main p{margin:8px 0}h1{font-size:25px;margin:10px 0 4px}.p{display:block;width:118px;margin:-80px auto 0}.z{font-size:58px;font-weight:900;line-height:1;margin:10px 0 0!important}.klein{font-size:15px;color:#6f5846}[hidden]{display:none}</style>
+</head>
+<body>
+<main>
+<img class="p" src="pieps.webp" alt="Pieps, das Küken" width="118">
+<h1>Du wurdest herausgefordert!</h1>
+<div id="mit" hidden><p class="z" id="punkte"></p><p id="wort"></p><p>Dein Gegner hat vorgelegt. Du bekommst genau dieselben acht Bilder. Schaffst du mehr?</p></div>
+<p id="ohne">Acht Bilder, acht Redewendungen. Wer errät sie schneller?</p>
+<a class="btn" id="auf" hidden>Duell annehmen</a>
+<a class="btn sec" id="holen" href="https://play.google.com/store/apps/details?id=at.birdship.bildsprichwort">Spiel kostenlos holen</a>
+<p class="klein" id="tipp">Neu hier? Hol dir das Spiel und tippe danach noch einmal auf den Link, dann beginnt das Duell.</p>
+<p class="klein" id="pc" hidden>Bildsprichwort gibt es für Android. Öffne den Link auf deinem Handy.</p>
+<p class="klein"><a href="../datenschutz.html">Datenschutz</a> · <a href="../nutzung.html">Impressum</a></p>
+</main>
+<script>
+// Adresse: …/bildsprichwort/duell/?s=<Nummer des Duells>&p=<Punkte des Gegners>
+(function () {
+  var APP = 'at.birdship.bildsprichwort', q = new URLSearchParams(location.search), s = Number(q.get('s')), p = Number(q.get('p')), $ = function (i) { return document.getElementById(i); };
+  var gut = q.has('s') && Number.isInteger(s) && s > 0 && s < 2147483648 && Number.isInteger(p) && p >= 0 && p <= 1200;
+  if (gut) {
+    $('punkte').textContent = p; $('wort').textContent = p === 1 ? 'Punkt' : 'Punkte'; $('mit').hidden = false; $('ohne').hidden = true;
+  }
+  if (!/android/i.test(navigator.userAgent)) { $('pc').hidden = false; $('tipp').hidden = true; return; }
+  // Android öffnet die App, wenn sie da ist, sonst den Play Store
+  if (gut) { $('auf').href = 'intent://duell?s=' + s + '&p=' + p + '#Intent;scheme=bildsprichwort;package=' + APP + ';S.browser_fallback_url=' + encodeURIComponent($('holen').href) + ';end'; $('auf').hidden = false; }
+})();
+</script>
+</body>
+</html>
