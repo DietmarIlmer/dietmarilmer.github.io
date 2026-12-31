@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Taktblitz: Testflug</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<!-- Test flight of Taktblitz for /apps/taktblitz/ (31.12.2026). probe.js is made with tools/taktblitz/bauen.mjs.
+     The words come from the page around it, so all five languages live in one place. Nothing is stored or sent. -->
+<style>
+@font-face{font-family:Takt;src:url(lilita-one.woff2) format('woff2');font-weight:100 900;font-display:block}
+*{margin:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:#211929;color:#fff0c8;display:grid;place-items:center;height:100vh;height:100dvh;overflow:hidden;font:400 17px/1.35 Takt,"Arial Rounded MT Bold",system-ui,sans-serif;
+ padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+body::before{content:'';position:fixed;inset:-40px;background:center/cover url(sky.webp);filter:blur(30px) brightness(.36);z-index:-1}
+@media(max-width:620px){body::before{display:none}}
+canvas{touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer;display:block}
+.sheet{position:fixed;inset:0;display:grid;justify-items:center;align-items:center;padding:16px;overflow:auto;background:rgba(26,19,42,.5)}
+.sheet[hidden]{display:none}
+.sheet.start{align-items:end;background:none;padding-bottom:max(18px,calc(50dvh - 420px))}
+.card{width:min(100%,430px);border-radius:28px;padding:20px 20px 18px;text-align:center;background:linear-gradient(#51304e,#25142b);
+ border:4px solid #281b26;box-shadow:inset 0 0 0 3px #ffbc34,inset 0 0 0 8px rgba(0,0,0,.18),0 9px 0 rgba(13,6,18,.45)}
+h1{font-size:31px;line-height:1.08;font-weight:400;color:#ffbc34;text-wrap:balance}
+.card>p{margin-top:7px;text-wrap:balance}
+ul{list-style:none;padding:0;margin:14px 0 2px;display:grid;gap:9px;text-align:left}
+li{display:grid;grid-template-columns:44px 1fr;gap:11px;align-items:center;font-size:16px;line-height:1.27}
+li svg{width:44px;height:44px}
+.stats{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:13px 0 2px}
+.stats span{border-radius:99px;background:#1d0f22;border:2px solid #a9713f;padding:4px 13px;font-size:16px}
+.go{font:inherit;font-size:25px;color:#fff0c8;margin-top:16px;width:100%;max-width:310px;min-height:58px;padding:8px 20px 10px;cursor:pointer;border:3px solid #281b26;border-radius:26px;
+ background:linear-gradient(#ff8d5e,#e0372b);box-shadow:inset 0 0 0 2px #ffe0ad9c,0 8px 0 #861420,0 10px 0 2px #281b26;paint-order:stroke;-webkit-text-stroke:5px #281b26;touch-action:manipulation}
+.go:active{transform:translateY(5px);box-shadow:inset 0 0 0 2px #ffe0ad9c,0 3px 0 #861420,0 5px 0 2px #281b26}
+.row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+.row button{font:inherit;font-size:17px;color:#fff0c8;background:#543450;border:2.5px solid #281b26;border-radius:22px;min-height:46px;padding:6px 18px 8px;cursor:pointer;box-shadow:inset 0 0 0 1.5px #e2bccd70,0 5px 0 #28152a;touch-action:manipulation}
+.row button[aria-pressed=true]{background:#137a7d;box-shadow:inset 0 0 0 1.5px #c9fae980,0 5px 0 #08424d}
+button:focus{outline:0}.kb button:focus-visible{outline:4px solid #69fff0;outline-offset:3px}
+.load{position:fixed;inset:auto 0 45%;text-align:center;font-size:21px;color:#ffbc34}
+</style></head><body>
+<canvas></canvas>
+<p class="load" aria-live="polite">…</p>
+<div class="sheet start" id="start" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="t1">
+ <h1 id="t1" data-w="start"></h1><p data-w="goal"></p>
+ <ul>
+  <li><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M9 22 3 16m0 12 6-6M35 22l6-6m0 12-6-6" fill="none" stroke="#ffbc34" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" transform="matrix(-1 0 0 1 44 0)"/><circle cx="22" cy="22" r="10" fill="#fff0c8" stroke="#281b26" stroke-width="3.5"/><circle cx="22" cy="22" r="4.4" fill="#ffbc34"/></svg><span data-w="fly"></span></li>
+  <li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18.5" fill="#ff318b55" stroke="#ff71b6" stroke-width="4"/><path d="M22 7 34 22 22 37 10 22Z" fill="#ff71b6" stroke="#281b26" stroke-width="3.5" stroke-linejoin="round"/><path d="M22 12 14.500 22H22Z" fill="#ffffff8c"/></svg><span data-w="parry"></span></li>
+  <li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" fill="#f5a322" stroke="#281b26" stroke-width="3.5"/><path d="M25 7 10 25h9l-3 13 17-19h-9l4-12Z" fill="#fff8d8" stroke="#281b26" stroke-width="3" stroke-linejoin="round"/></svg><span data-w="bolt"></span></li>
+ </ul>
+ <button class="go" type="button" data-do="start" data-w="go"></button>
+ <div class="row"><button type="button" data-do="sound" aria-pressed="true"></button><button type="button" data-do="close" data-w="close"></button></div>
+</div></div>
+<div class="sheet" id="pause" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="t2">
+ <h1 id="t2" data-w="pause"></h1>
+ <button class="go" type="button" data-do="resume" data-w="resume"></button>
+ <div class="row"><button type="button" data-do="sound" aria-pressed="true"></button><button type="button" data-do="close" data-w="quit"></button></div>
+</div></div>
+<div class="sheet" id="win" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="t3">
+ <h1 id="t3" data-w="win"></h1><p data-w="moral"></p>
+ <div class="stats"><span id="s-time"></span><span id="s-hearts"></span><span id="s-parries"></span></div>
+ <p data-w="more"></p>
+ <button class="go" type="button" data-do="again" data-w="again"></button>
+ <div class="row"><button type="button" data-do="close" data-w="close"></button></div>
+</div></div>
+<div class="sheet" id="lost" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="t4">
+ <h1 id="t4" data-w="lost"></h1><p id="s-left"></p><p id="s-quote" data-w="quote" hidden></p>
+ <button class="go" type="button" data-do="retry" data-w="again"></button>
+ <div class="row"><button type="button" data-do="close" data-w="close"></button></div>
+</div></div>
+<script>
+(function(){
+ 'use strict';
+ var outer=null,list=null;
+ try{outer=window.parent!==window&&window.parent.document;list=outer&&outer.querySelector('.tb-words')}catch(e){}
+ if(!list){location.replace('/apps/taktblitz/');return}
+ var W={},CV={};
+ Array.prototype.forEach.call(list.children,function(li){var c=li.getAttribute('data-c');if(c)CV[c]=li.textContent;else W[li.getAttribute('data-w')]=li.textContent});
+ document.documentElement.lang=outer.documentElement.lang;
+ var touch=navigator.maxTouchPoints>0||matchMedia('(pointer: coarse)').matches;
+ if(!touch)W.fly=W.flymouse;
+ var $=function(id){return document.getElementById(id)},open=null,sound=true,boss=false;
+ var fill=function(t,n){return (t||'').replace('{n}',n)};
+ Array.prototype.forEach.call(document.querySelectorAll('[data-w]'),function(e){e.textContent=W[e.getAttribute('data-w')]||''});
+ function tune(){Array.prototype.forEach.call(document.querySelectorAll('[data-do=sound]'),function(b){b.textContent='♫ '+(sound?W.on:W.off);b.setAttribute('aria-pressed',sound?'true':'false')})}
+ function show(name){['start','pause','win','lost'].forEach(function(n){$(n).hidden=n!==name});open=name;
+  if(name){var b=$(name).querySelector('.go');b.focus({preventScroll:true})}else window.focus()}
+ window.TB_WORDS=W;window.TB_CANVAS=CV;
+ window.TB_CARD=function(name,d){
+  if(name==='win'){$('s-time').textContent=fill(W.time,Math.round(d.time));$('s-hearts').textContent=d.hearts===1?W.heart:fill(W.hearts,d.hearts);$('s-parries').textContent=d.parries===1?W.parry1:fill(W.parries,d.parries)}
+  if(name==='lost'){boss=d.boss;$('s-quote').hidden=!d.boss;$('s-left').textContent=d.boss?fill(W.leftboss,d.share):d.left===1?W.left1:fill(W.left,d.left)}
+  if(name==='pause'){sound=TB.sound;tune()}
+  show(name)};
+ window.TB_READY=function(){document.querySelector('.load').hidden=true;show('start')};
+ function close(){try{TB.quit()}catch(e){}parent.postMessage('tb-close',location.origin)}
+ document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-do]');if(!b)return;var d=b.getAttribute('data-do');
+  if(d==='sound'){sound=!sound;tune();if(open==='pause')TB.sound=sound;return}
+  if(d==='close')return close();
+  show(null);
+  if(d==='start')TB.start(sound);if(d==='resume')TB.resume();if(d==='again')TB.again(false);if(d==='retry')TB.again(boss)});
+ document.addEventListener('keydown',function(){document.documentElement.classList.add('kb')},true);
+ document.addEventListener('pointerdown',function(){document.documentElement.classList.remove('kb')},true);
+ document.addEventListener('keydown',function(e){if(e.key!=='Escape'||!open)return;if(open==='pause'){show(null);TB.resume()}else close()});
+ tune();
+ var s=document.createElement('script');s.src='probe.js?v='+encodeURIComponent(list.getAttribute('data-v')||'');s.onerror=function(){document.querySelector('.load').textContent=W.offline};document.body.appendChild(s);
+})();
+</script>
+</body></html>

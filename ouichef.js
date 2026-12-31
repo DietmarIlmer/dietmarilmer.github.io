@@ -140,4 +140,30 @@
     });
   });
   render();
+
+  // cook the dish in fast motion (since 31.12.2026): the kitchen itself is oc-kochen.js, loaded only when somebody wants to cook
+  var go = root.querySelector('[data-oc-cook]'), stage = root.querySelector('.oc-spiel'), loading = null;
+  function script() {
+    return loading || (loading = new Promise(function (ok, no) {
+      var s = document.createElement('script');
+      s.src = '/oc-kochen.js?v=' + root.getAttribute('data-v');
+      s.onload = ok;
+      s.onerror = function () { loading = null; s.remove(); no(); };
+      document.head.appendChild(s);
+    }));
+  }
+  function show(cooking) {
+    root.classList.toggle('kocht', cooking);
+    stage.hidden = !cooking;
+    root.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+  }
+  if (go && stage) go.addEventListener('click', function () {
+    var pick = root.querySelector('.oc-dish[aria-pressed="true"]');
+    script().then(function () {
+      show(true);
+      window.OC_KOCHEN.start({ root: stage, dish: dish, title: pick.querySelector('span').textContent, picture: pick.querySelector('img').getAttribute('src'),
+        crew: D.cooks.filter(function (c) { return crew[c]; }), who: who, texts: T, words: W,
+        leave: function () { stage.textContent = ''; show(false); go.focus({ preventScroll: true }); } });
+    }).catch(function () { root.querySelector('.oc-los p').textContent = W.k_offline; });
+  });
 })();
