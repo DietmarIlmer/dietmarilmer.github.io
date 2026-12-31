@@ -1,0 +1,105 @@
+/* The page of Taktblitz (31.12.2026), only loaded there: a cinema of the 1930s with the colours, the typeface and the pictures of the game */
+@font-face{font-family:Lilita;src:url(/taktblitz/lilita-one.woff2) format("woff2");font-weight:100 900;font-display:swap}
+#app-taktblitz{--night:#211929;--plum:#3b2342;--gold:#ffbc34;--cream:#fff0c8;--red:#e0372b;--tink:#281b26;color:var(--cream);background:var(--night)}
+#app-taktblitz section{padding-block:clamp(44px,8vw,84px)}
+#app-taktblitz h2,.tb-btn,.tb-title span,.tb-film b,.tb-crew b,.tb-karte b{font-family:Lilita,"Arial Rounded MT Bold",system-ui,sans-serif;font-weight:400;letter-spacing:.005em}
+#app-taktblitz h2{margin:0;font-size:clamp(2rem,7vw,3.2rem);line-height:1.04;color:var(--gold);text-wrap:balance}
+#app-taktblitz section.tb-top{padding-block:clamp(14px,3vw,24px) 0}
+#app-taktblitz .tb-top a{color:var(--cream)}
+.tb-btn{position:relative;min-height:62px;padding:9px 26px 12px;border:3.5px solid var(--tink);border-radius:28px;color:var(--cream);font-size:1.6rem;line-height:1.1;text-wrap:balance;cursor:pointer;touch-action:manipulation;
+  background:linear-gradient(#ff8d5e,#e0372b);box-shadow:inset 0 0 0 2px rgba(255,224,173,.62),0 8px 0 #861420,0 10px 0 2px var(--tink),0 18px 22px rgba(10,3,14,.4);paint-order:stroke;-webkit-text-stroke:5px var(--tink)}
+.tb-btn:active{transform:translateY(5px);box-shadow:inset 0 0 0 2px rgba(255,224,173,.62),0 3px 0 #861420,0 5px 0 2px var(--tink)}
+.tb-btn:focus-visible,.tb-wahl button:focus-visible{outline:4px solid #69fff0;outline-offset:4px}
+/* title: the poster in its case, the bulbs run on the beat */
+#app-taktblitz section.tb-hero{padding-block:clamp(14px,3vw,30px) clamp(40px,7vw,72px);background:radial-gradient(60% 46% at 50% 34%,#5a3358,transparent 75%),var(--night)}
+.tb-hero-in{display:grid;grid-template-columns:minmax(0,1fr);gap:34px;align-items:center}
+.tb-case{--b:17px;position:relative;width:min(100%,27rem);margin-inline:auto;padding:var(--b);border-radius:26px;background:linear-gradient(#8e2430,#5e1322);box-shadow:0 0 0 4px var(--tink),0 0 0 7px var(--gold),0 0 0 10px var(--tink),0 30px 50px rgba(8,2,12,.55)}
+.tb-case::before,.tb-case::after{content:"";position:absolute;inset:0;border-radius:26px;pointer-events:none;--dot:radial-gradient(circle at 50% 50%,#fff6d2 0 2.6px,#ffc94d 3px 4.6px,#7a3a12 5px 6px,transparent 6.6px);
+  background:var(--dot) 12px 0/34px 17px round no-repeat,var(--dot) 12px 100%/34px 17px round no-repeat,var(--dot) 0 12px/17px 34px no-repeat round,var(--dot) 100% 12px/17px 34px no-repeat round}
+.tb-case::before{animation:tb-bulb 1.1s steps(1,end) infinite}
+.tb-case::after{translate:0 0;opacity:.35}
+@keyframes tb-bulb{0%,49%{opacity:1;filter:brightness(1.25)}50%,100%{opacity:1;filter:brightness(.62)}}
+.tb-art{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 0 0 3px var(--tink)}
+.tb-title{position:absolute;left:0;right:0;top:calc(var(--b) + 3.5%);margin:0;text-align:center;line-height:1}
+.tb-title img{display:block;width:82%;height:auto;margin:auto}
+.tb-title span{display:inline-block;margin-top:9px;padding:5px 18px 6px;border-radius:99px;font-size:1.12rem;color:var(--cream);background:rgba(40,27,38,.94);box-shadow:0 0 0 2px rgba(255,188,52,.5)}
+.tb-case .tb-btn{position:absolute;left:50%;bottom:calc(var(--b) + 28px);width:max-content;max-width:calc(100% - 60px);transform:translateX(-50%)}
+.tb-case .tb-btn:active{transform:translate(-50%,5px)}
+.tb-copy p{margin:16px 0 0;max-width:36rem;font-size:1.1rem;line-height:1.56}
+.tb-copy .tb-soon{color:#e8c9d6}
+/* three pictures on a strip of film */
+#app-taktblitz section.tb-how{padding-bottom:clamp(48px,8vw,80px);background:linear-gradient(#2b1c35,var(--night))}
+.tb-film{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:26px 0 0;padding:16px 34px;list-style:none;background:#0f0a13;
+  background-image:repeating-linear-gradient(0deg,transparent 0 9px,var(--cream) 9px 23px,transparent 23px 32px),repeating-linear-gradient(0deg,transparent 0 9px,var(--cream) 9px 23px,transparent 23px 32px);background-size:13px 32px;background-position:10px 0,calc(100% - 10px) 0;background-repeat:repeat-y;margin-inline:auto;width:min(100%,27rem)}
+.tb-film li{display:grid;gap:4px;align-content:start;overflow:hidden;padding-bottom:16px;border-radius:14px;color:var(--tink);background:var(--cream)}
+.tb-film b{padding:9px 16px 0;font-size:1.6rem;line-height:1.1;color:#a81b1f}
+.tb-film li>span:last-child{padding:0 16px;line-height:1.45}
+.tb-pic{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:url(/img/tb_himmel.webp) center/cover}
+.tb-pic img{position:absolute}
+.tb-pic.a img{width:47%;left:26%;top:16%;height:auto;animation:tb-zieh 2.4s ease-in-out infinite alternate}
+.tb-pic .rad{width:27%;height:auto;left:14%;top:9%;animation:tb-rad 2.4s cubic-bezier(.5,0,.9,.6) infinite}
+.tb-pic .taste{width:74%;height:auto;left:13%;bottom:7%;animation:tb-taste 2.4s infinite}
+.tb-pic .boss{width:66%;height:auto;left:3%;top:-2%;animation:tb-zuck 2.4s infinite}
+.tb-pic .blitz{width:37%;height:auto;right:4%;bottom:5%;animation:tb-leucht 2.4s infinite}
+@keyframes tb-zieh{from{transform:translate(-44%,10%) rotate(-7deg)}to{transform:translate(44%,-6%) rotate(8deg)}}
+@keyframes tb-rad{0%{transform:translate(-70%,-90%);opacity:1}58%{transform:translate(92%,92%);opacity:1}62%,100%{transform:translate(92%,92%) scale(1.8);opacity:0}}
+@keyframes tb-taste{0%,54%,72%,100%{transform:none}60%{transform:translateY(5%) scale(.95);filter:brightness(1.35)}}
+@keyframes tb-leucht{0%,44%,70%,100%{transform:none}54%{transform:scale(1.16);filter:brightness(1.2) drop-shadow(0 0 12px #ffe58a)}}
+@keyframes tb-zuck{0%,56%,78%,100%{transform:none;filter:none}60%{transform:translate(-3%,-2%) rotate(-6deg);filter:brightness(1.9) saturate(.4)}66%{transform:translate(3%,1%) rotate(5deg);filter:none}}
+.tb-mitte{margin-top:34px;text-align:center}
+/* the bosses on stage */
+#app-taktblitz section.tb-bosse{background:linear-gradient(var(--night),#130c19)}
+.tb-bosse-in{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;align-items:center}
+.tb-buehne{position:relative;width:min(100%,30rem);margin-inline:auto}
+.tb-theater{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 0 0 4px var(--tink),0 24px 50px rgba(0,0,0,.6)}
+.tb-star{position:absolute;left:19%;top:28%;width:62%;height:auto;transform-origin:50% 88%;animation:tb-swing .9s ease-in-out infinite alternate}
+.tb-star.auftritt{animation:tb-auf .75s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes tb-swing{from{transform:rotate(-2.5deg) scale(1.015,.98)}to{transform:rotate(2.5deg) scale(.985,1.02)}}
+@keyframes tb-auf{0%{transform:translateY(-150%) rotate(-14deg);opacity:0}55%{opacity:1;transform:translateY(4%) scale(1.1,.86)}78%{transform:translateY(-4%) scale(.95,1.07)}100%{transform:none}}
+.tb-wahl{display:grid;grid-template-columns:repeat(6,minmax(0,60px));gap:11px;margin-top:20px}
+.tb-wahl button{aspect-ratio:1;padding:0;overflow:hidden;border:3px solid var(--tink);border-radius:50%;background:#6d4a72;cursor:pointer;box-shadow:0 0 0 2px #a9713f}
+.tb-wahl img{display:block;width:100%;height:100%}
+.tb-wahl [aria-selected=true]{background:#f3cf7a;box-shadow:0 0 0 4px var(--gold)}
+.tb-karte{margin-top:20px}
+.tb-karte b{display:block;font-size:1.75rem;line-height:1.1;color:var(--cream)}
+.tb-karte i{display:block;margin-top:4px;font-style:normal;color:#ff9fc8}
+.tb-karte p{margin:8px 0 0;max-width:32rem;min-height:3.1em;font-size:1.08rem;line-height:1.5}
+.tb-freunde{margin:18px 0 0;color:#e8c9d6}
+/* crew: ink on cream with the dots of an old print */
+#app-taktblitz section.tb-crew{color:var(--tink);background:radial-gradient(circle,#f3d58d 1.7px,transparent 2px) 0 0/13px 13px,var(--cream)}
+#app-taktblitz .tb-crew h2,#app-taktblitz .tb-ask h2{color:#a81b1f}
+.tb-crew ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px;margin:26px 0 0;padding:0;list-style:none;text-align:center}
+.tb-crew img{display:block;width:min(100%,172px);height:auto;margin:0 auto 6px}
+.tb-crew li:nth-child(odd) img{animation:tb-flug 2.6s ease-in-out infinite alternate}.tb-crew li:nth-child(even) img{animation:tb-flug 2.6s -1.4s ease-in-out infinite alternate}
+@keyframes tb-flug{from{transform:translateY(-5px) rotate(-3deg)}to{transform:translateY(6px) rotate(3deg)}}
+.tb-crew b{display:block;font-size:1.55rem;line-height:1.1}
+.tb-crew span{display:block;max-width:15rem;margin:5px auto 0;line-height:1.42}
+#app-taktblitz section.tb-steckt{background:#0f5c63}
+.tb-two{display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
+#app-taktblitz .tb-two h2{font-size:clamp(1.8rem,5.6vw,2.4rem)}
+.tb-two ul{margin:18px 0 0;padding:0;list-style:none}
+.tb-two li{position:relative;margin-bottom:13px;padding-left:32px;line-height:1.5}
+.tb-two li::before{content:"";position:absolute;left:0;top:.12em;width:21px;height:21px;background:var(--gold);clip-path:polygon(50% 0,62% 36%,100% 50%,62% 64%,50% 100%,38% 64%,0 50%,38% 36%)}
+.tb-plan p{margin:18px 0 0;font-size:1.08rem;line-height:1.56}
+#app-taktblitz section.tb-pics{background:var(--night)}
+.tb-pics .gallery{margin-top:24px}.tb-pics .gallery img{border-radius:18px;box-shadow:0 0 0 3px #0f0a13}
+#app-taktblitz section.tb-ask{color:var(--tink);background:var(--cream)}
+.tb-faq{margin-top:22px}
+.tb-faq details{margin:0 0 10px;padding:0 18px 0 36px;border-radius:16px;background:#fffaf0;box-shadow:0 0 0 2.5px var(--tink)}
+.tb-faq summary{padding:16px 0;font-weight:800;cursor:pointer;list-style-position:outside}
+.tb-faq details p{margin:0 0 16px;line-height:1.55}
+#app-taktblitz .tb-ask a{color:#a81b1f}
+/* test flight: one scene closes, the next one opens out of the finger, as in the game */
+.tb-lock{overflow:hidden}
+.tb-over{position:fixed;inset:0;z-index:200;background:#211929;clip-path:circle(0 at var(--x) var(--y));transition:clip-path .55s cubic-bezier(.45,0,.3,1)}
+.tb-over.an{clip-path:circle(150vmax at var(--x) var(--y))}
+.tb-over iframe{display:block;width:100%;height:100%;border:0}
+@media (min-width:640px){.tb-crew ul{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .tb-film{grid-template-columns:repeat(3,minmax(0,1fr));width:min(100% - 40px,1120px);padding:36px 18px;border-radius:10px;background-image:repeating-linear-gradient(90deg,transparent 0 9px,var(--cream) 9px 23px,transparent 23px 32px),repeating-linear-gradient(90deg,transparent 0 9px,var(--cream) 9px 23px,transparent 23px 32px);background-size:32px 13px;background-position:0 11px,0 calc(100% - 11px);background-repeat:repeat-x}}
+@media (min-width:900px){
+  .tb-hero-in{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:64px}.tb-case{order:2}
+  .tb-bosse-in{grid-template-columns:minmax(0,30rem) minmax(0,1fr);gap:64px}
+  .tb-two{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:64px}
+  .tb-pics .gallery{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;max-width:62rem}
+}
+@media (prefers-reduced-motion:reduce){.tb-case::before,.tb-pic img,.tb-star,.tb-star.auftritt,.tb-crew img,.tb-crew li:nth-child(n) img{animation:none}.tb-over{transition:none}}
